@@ -1,8 +1,10 @@
 # Spley Ventures — Unified Live Launch Hub (Dec 2026)
 
-> 11 Live Deterministic AI-Era Security, Quantum/PQC, DeFi, Compliance & 60fps 3D/Audio Developer Tools + 7 Active Official MCP Registry Servers + 10 Live DEV.to Technical Deep Dives + 11 PayAI Mainnet x402 Base USDC APIs.
+> 13 Live Deterministic AI-Era Incident, OpenAI Cliff, Quantum/PQC, DeFi, Compliance & 60fps 3D/Audio Developer Tools + 8 Active Official MCP Registry Servers + 10 Live DEV.to Technical Deep Dives + 11 PayAI Mainnet x402 Base USDC APIs.
 
 ## Breaking Dec 5, 2026 Launches (GitHub Pages — 100% Client-Side Read-Only)
+- PipeExit (Pipedream Dec 4–5 Outage & Static-Key Compromise Blast-Radius Auditor + Hardened n8n Converter): https://spleyapp.github.io/pipe-exit/
+- ModelCliff (OpenAI Triple API Cliff Scanner: Dec 11 gpt-5/o3, Jan 6 tts-1 REST Death, Jan 14 gpt-4o -> gpt-6-luna): https://spleyapp.github.io/model-cliff/
 - QuantumVault (Multi-Chain BTC/EVM/SOL Exposed-Pubkey & OpenSSH/Nginx/JWT PQC Auditor): https://spleyapp.github.io/quantum-vault/
 - RocketExit (Rocket.new Dec 5 AI Cutoff -> Dec 31 Hosting Shutdown Zero-Downtime Escape Hub): https://spleyapp.github.io/rocket-exit/
 
@@ -17,19 +19,20 @@
 - ShaderDrop (60fps Live WebGL2 Three.js / Godot 4 / Unity URP Shader Store): https://shaderdrop-studio.netlify.app
 - SynthJuice + GodotConsoleKit (Pure WebAudio DSP WAV Synth + Free Godot 4 Console Kit): https://synthjuice.netlify.app
 
-## Complete Studio Mega-Bundle ($149 One-Time — Save 77% vs $658)
-- Includes all 11 Pro Kits + Commercial Agency Rights: https://spleyapp.github.io/#mega-bundle
+## Complete Studio Mega-Bundle ($149 One-Time — Save 79% vs $726)
+- Includes all 13 Pro Kits + Commercial Agency Rights: https://spleyapp.github.io/#mega-bundle
 - Direct On-Chain USDC/SOL Checkout or 1-Click Card/Corporate Invoice Intake: https://morswitch.netlify.app/#dfy-sprint
 
-## 7 Active Official MCP Registry Servers (Free Read-Only MIT — Claude Desktop / Cursor)
+## 8 Active Official MCP Registry Servers (Free Read-Only MIT — Claude Desktop / Cursor)
 - Official MCP Registry Index: https://registry.modelcontextprotocol.io/v0/servers?search=spleyapp
+- `npx -y github:spleyapp/model-cliff-mcp`
+- `npx -y github:spleyapp/quantum-vault-mcp`
 - `npx -y github:spleyapp/vault-sentinel-mcp`
 - `npx -y github:spleyapp/oracle-guard-mcp`
 - `npx -y github:spleyapp/polytax-8949-mcp`
 - `npx -y github:spleyapp/shopcliff-mcp`
 - `npx -y github:spleyapp/stackbay-mcp`
 - `npx -y github:spleyapp/morswitch-mcp`
-- `npx -y github:spleyapp/quantum-vault-mcp`
 
 ## 10 Live DEV.to Technical Deep Dives
 - QuantumVault PQC & Exposed Pubkeys: https://dev.to/spleyapp/auditing-exposed-secp256k1-bitcoinevm-public-keys-fixing-what-breaks-when-enabling-opensshgit-4pe6
@@ -51,3 +54,4 @@
 ## Contact, Sponsorships & 24h DFY Sprints
 - Direct Founder Email: or@spley.app
 - GitHub Organization: https://github.com/spleyapp
+- Self-Host Railway Partner Referral ($20 free user credit, affiliate link): https://railway.com?referralCode=9ObSep

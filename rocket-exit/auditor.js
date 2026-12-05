@@ -306,12 +306,12 @@ export function auditRocketExport({
     },
     {
       id: "railway",
-      name: "Railway",
+      name: "Railway ($20 Free Credit)",
       monthlyUsd: "~$5/mo usage",
       fitScore: needsNodeServer ? 94 : 80,
-      badge: needsNodeServer ? "BEST FULL-STACK / DOCKER" : "DOCKER + DB READY",
-      why: "Ideal if your Rocket.new app needs persistent Node backends, background workers, or Postgres alongside your frontend.",
-      url: "https://railway.com/new",
+      badge: needsNodeServer ? "BEST FULL-STACK / DOCKER" : "DOCKER + DB READY · $20 CREDIT",
+      why: "Ideal if your Rocket.new app needs persistent Node backends, background workers, or Postgres alongside your frontend. Affiliate link — gives you $20 Railway credit.",
+      url: "https://railway.com?referralCode=9ObSep",
     },
     {
       id: "lovable",

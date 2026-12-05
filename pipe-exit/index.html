@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PipeExit — Pipedream Dec 4–5 Breach Key-Rotation Auditor &amp; Hardened n8n Cutover</title>
+  <meta name="description" content="100% browser client-side Pipedream static API key blast-radius auditor &amp; hardened self-hosted n8n JSON converter for the Dec 4–5, 2026 Pipedream outage &amp; breach. Zero upload, zero telemetry." />
+  <link rel="canonical" href="https://spleyapp.github.io/pipe-exit/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://spleyapp.github.io/pipe-exit/" />
+  <meta property="og:title" content="PipeExit — Pipedream Dec 4–5 Outage Key-Rotation &amp; Hardened n8n Cutover" />
+  <meta property="og:description" content="Classify exposed Pipedream static API keys vs OAuth tokens across 28 providers &amp; convert workflows to hardened n8n JSON 100% locally in your browser." />
+  <meta property="og:image" content="https://spleyapp.github.io/pipe-exit/og-card.svg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PipeExit — Pipedream Breach Blast-Radius Auditor &amp; n8n Converter" />
+  <meta name="twitter:description" content="Zero-upload browser tool for the Dec 4–5 Pipedream outage &amp; static API key breach." />
+  <meta name="twitter:image" content="https://spleyapp.github.io/pipe-exit/og-card.svg" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="pe-alert-bar">
+    <strong>LIVE INCIDENT (DEC 4–5, 2026):</strong> Pipedream offline since Dec 4 17:27 UTC after multi-agent intrusion · Static API keys compromised · Perplexity connectors disabled · <span id="outage-elapsed">Active Outage</span> · <strong>100% LOCAL BROWSER EXECUTION — ZERO KEYS LEAVE YOUR MACHINE</strong>
+  </div>
+
+  <nav class="pe-nav">
+    <a class="pe-brand" href="https://spleyapp.github.io/pipe-exit/">
+      <span class="pe-mark">PE</span>
+      <span>PipeExit</span>
+    </a>
+    <div class="pe-nav-links">
+      <a href="#workspace">Blast-Radius Auditor</a>
+      <a href="#cutover-hosts">Hosting Matrix</a>
+      <a href="#kit-checkout">$19 Cutover Kit</a>
+      <a href="https://stackbay.netlify.app" target="_blank" rel="noopener">StackBay n8n Auditor ↗</a>
+      <a href="https://spleyapp.github.io/">All 12 Spley Tools ↗</a>
+    </div>
+  </nav>
+
+  <main class="pe-wrap">
+    <section class="pe-hero">
+      <div class="pe-kicker">🚨 DEC 4–5 PIPEDREAM BREACH &amp; OUTAGE RESPONSE</div>
+      <h1>Rotate Compromised Static Keys.<br />Cut Over to <span>Hardened n8n</span> Today.</h1>
+      <p>
+        Pipedream took its platform offline Dec 4 (17:27 UTC) following unauthorized intrusion and confirmed end-user
+        <strong>static API keys were compromised</strong> (forcing Perplexity to disable Pipedream connectors and urge
+        immediate rotation). PipeExit runs <strong>100% client-side in your browser</strong> — audit your 28-provider
+        blast radius, prioritize static keys over OAuth tokens, and convert broken Pipedream workflows straight into
+        import-ready, hardened self-hosted n8n JSON without uploading a single secret.
+      </p>
+      <div class="pe-hero-stats">
+        <span class="pe-pill ok">✓ 0 Backend Uploads (100% Local JS)</span>
+        <span class="pe-pill ok">✓ Zero Wallet-Connect Prompts</span>
+        <span class="pe-pill crit">28 Providers Classified (Static vs OAuth)</span>
+        <span class="pe-pill warn">Instant Pipedream → n8n JSON Skeleton</span>
+      </div>
+      <div class="pe-btn-row" style="margin-top:16px;">
+        <a class="pe-btn primary" href="https://railway.com?referralCode=9ObSep" target="_blank" rel="noopener sponsored">Deploy Hardened n8n on Railway ($20 free credit) ↗</a>
+        <a class="pe-btn" href="#kit-checkout">Get $19 Emergency Cutover Kit ZIP ↓</a>
+        <span style="font-size:11px;color:var(--muted);">(Railway CTA is an affiliate link — gives you $20 credit)</span>
+      </div>
+    </section>
+
+    <section id="workspace" class="pe-panel">
+      <div class="pe-tabs" role="tablist">
+        <button type="button" class="pe-tab active" data-tab="audit">1. Static-Key Blast-Radius Auditor</button>
+        <button type="button" class="pe-tab" data-tab="n8n">2. Pipedream → Hardened n8n Converter</button>
+        <button type="button" class="pe-tab" data-tab="kit">3. $19 Emergency Cutover Kit &amp; $299 Sprint</button>
+      </div>
+
+      <!-- TAB 1: BLAST-RADIUS AUDITOR -->
+      <div id="pane-audit" class="pe-tab-pane active">
+        <div class="pe-toolbar">
+          <div>
+            <div class="pe-label">Step A — Tick Connected Pipedream / Perplexity Providers (28 Cataloged)</div>
+          </div>
+          <div class="pe-btn-row">
+            <button type="button" class="pe-btn sm" id="demo-saas">Load SaaS Billing Demo</button>
+            <button type="button" class="pe-btn sm" id="demo-perplexity">Load Perplexity Stack Demo</button>
+            <button type="button" class="pe-btn sm" id="clear-all">Clear All</button>
+          </div>
+        </div>
+
+        <div id="provider-grid" class="pe-chip-grid"></div>
+
+        <div class="pe-label">Step B — Paste Exported Pipedream Workflow JSON, <code>.env</code>, or Drop Local File (Never Uploaded)</div>
+        <div class="pe-dropzone">
+          <span>🔒 Stays 100% in browser RAM. Detects <code>sk-proj-</code>, <code>sk-ant-</code>, <code>sk_live_</code>, <code>AKIA</code>, <code>sbp_</code>, <code>ghp_</code>, <code>re_</code>, <code>*.m.pipedream.net</code>, <code>$.respond</code>, <code>$checkpoint</code>.</span>
+          <label class="pe-btn sm" style="cursor:pointer;">
+            Load Local File
+            <input id="local-file-input" type="file" accept=".json,.env,.txt,.yaml,.yml,.js,.ts" style="display:none;" />
+          </label>
+        </div>
+        <textarea id="raw-input" class="pe-textarea" spellcheck="false" placeholder="Paste Pipedream workflow JSON, exported .env keys (values optional), or step outline..."></textarea>
+
+        <div class="pe-score-banner">
+          <div id="risk-grade" class="pe-grade grade-F">F</div>
+          <div>
+            <div id="risk-headline" style="font-weight:900;font-size:17px;margin-bottom:4px;">Auditing...</div>
+            <div id="risk-subline" class="mono" style="font-size:12px;color:var(--muted);"></div>
+          </div>
+          <div class="pe-metrics">
+            <div class="pe-metric"><div id="m-critical" class="num" style="color:var(--rose);">0</div><div class="lbl">Critical</div></div>
+            <div class="pe-metric"><div id="m-static" class="num" style="color:var(--amber);">0</div><div class="lbl">Static Keys</div></div>
+            <div class="pe-metric"><div id="m-oauth" class="num" style="color:var(--cyan);">0</div><div class="lbl">OAuth</div></div>
+            <div class="pe-metric"><div id="m-hooks" class="num" style="color:var(--violet);">0</div><div class="lbl">Webhooks</div></div>
+          </div>
+        </div>
+
+        <div class="pe-toolbar">
+          <div class="pe-label" style="margin:0;">Prioritized Key-Rotation &amp; Forensic Audit Plan</div>
+          <div class="pe-btn-row">
+            <button type="button" class="pe-btn sm" id="copy-md-btn">Copy Markdown Checklist</button>
+            <button type="button" class="pe-btn sm primary" id="dl-md-btn">Download Free Checklist (.md)</button>
+          </div>
+        </div>
+        <div id="findings-list" class="pe-findings"></div>
+      </div>
+
+      <!-- TAB 2: PIPEDREAM -> N8N CONVERTER -->
+      <div id="pane-n8n" class="pe-tab-pane">
+        <div class="pe-toolbar">
+          <div>
+            <div class="pe-label" style="margin:0;">Import-Ready Hardened n8n Workflow JSON (Zero Hardcoded Secrets)</div>
+            <div id="n8n-node-count" class="mono" style="font-size:12px;color:var(--emerald);margin-top:4px;"></div>
+          </div>
+          <div class="pe-btn-row">
+            <button type="button" class="pe-btn sm" id="copy-n8n-btn">Copy n8n JSON</button>
+            <button type="button" class="pe-btn sm emerald" id="dl-n8n-btn">Download migrated-workflow.n8n.json</button>
+            <a class="pe-btn sm primary" href="https://railway.com?referralCode=9ObSep" target="_blank" rel="noopener sponsored">Deploy Hardened n8n on Railway ($20 free credit) ↗</a>
+            <a class="pe-btn sm" href="https://stackbay.netlify.app" target="_blank" rel="noopener">Audit in StackBay ↗</a>
+          </div>
+        </div>
+
+        <pre id="n8n-json-output" class="pe-code-box"></pre>
+
+        <div class="pe-label" style="margin-top:18px;">Migration Translation &amp; Hardening Notes</div>
+        <ul id="n8n-notes" class="pe-notes-list"></ul>
+
+        <div id="cutover-hosts" style="margin-top:24px;">
+          <div class="pe-label">Hardened Self-Hosted &amp; Managed Cutover Targets</div>
+          <div class="pe-table-wrap">
+            <table class="pe-table">
+              <thead>
+                <tr>
+                  <th>Target Stack</th>
+                  <th>Key Isolation</th>
+                  <th>Est. Monthly Cost</th>
+                  <th>Best For</th>
+                  <th>Fast Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Self-Hosted n8n on Railway (Hardened)</strong></td>
+                  <td><span class="pe-pill ok">Single-Tenant Encrypted Vault</span></td>
+                  <td class="mono">$8–$25/mo</td>
+                  <td>Fastest 15-min Pipedream replacement w/ Postgres + Redis</td>
+                  <td>
+                    <a class="pe-btn sm primary" href="https://railway.com?referralCode=9ObSep" target="_blank" rel="noopener sponsored">Deploy on Railway ($20 free credit) ↗</a>
+                    <div style="font-size:10px;color:var(--muted);margin-top:4px;">affiliate link — gives you $20 credit · <a href="https://github.com/spleyapp/n8n-hardened-railway" target="_blank" rel="noopener">MIT Hardened Repo ↗</a></div>
+                  </td>
+                </tr>
+                <tr>
+                  <td><strong>Self-Hosted n8n Docker + Caddy (VPS)</strong></td>
+                  <td><span class="pe-pill ok">Single-Tenant + VPN-Locked UI</span></td>
+                  <td class="mono">$6–$15/mo</td>
+                  <td>Full sovereignty, zero multi-tenant credential blast radius</td>
+                  <td><a href="https://stackbay.netlify.app" target="_blank" rel="noopener">StackBay TCO &amp; Audit ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>n8n Cloud / Make.com</strong></td>
+                  <td><span class="pe-pill warn">Managed SaaS</span></td>
+                  <td class="mono">$24–$99/mo</td>
+                  <td>Zero-ops teams migrating simple webhook/CRM triggers</td>
+                  <td><a href="https://stackbay.netlify.app" target="_blank" rel="noopener">Compare 7 Hosts ↗</a></td>
+                </tr>
+                <tr>
+                  <td><strong>Cloudflare Workers Webhook Shim</strong></td>
+                  <td><span class="pe-pill ok">Edge Encrypted Secrets</span></td>
+                  <td class="mono">$0/mo (100k/day)</td>
+                  <td>Immediate drop-in replacement for dead <code>*.m.pipedream.net</code> URLs</td>
+                  <td><a href="#kit-checkout">Included in $19 Kit ↓</a></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="font-size:12px;color:var(--muted);margin-top:10px;">
+            CLI / Agent Automation: audit any migrated n8n workflow JSON locally via our Official MIT MCP server:
+            <code class="mono" style="color:var(--cyan);">npx -y github:spleyapp/stackbay-mcp --demo</code>
+          </p>
+        </div>
+      </div>
+
+      <!-- TAB 3: KIT CHECKOUT & SPRINT -->
+      <div id="pane-kit" class="pe-tab-pane">
+        <p style="color:var(--muted);margin-top:0;font-size:14px;">
+          Need to restore production webhooks today with hardened n8n configs, a Cloudflare Worker webhook shim, automated secret-grep scripts, and a SOC2/customer incident notice?
+        </p>
+      </div>
+    </section>
+
+    <!-- ALWAYS-VISIBLE MONETIZATION & ON-CHAIN VERIFICATION SECTION -->
+    <section id="kit-checkout" class="pe-panel">
+      <div class="pe-label">Zero-Server Instant Delivery · Non-Custodial On-Chain USDC/SOL or Card/Invoice</div>
+      <div class="pe-grid-2">
+        <!-- $19 KIT -->
+        <div class="pe-pricing-card featured">
+          <div>
+            <span class="pe-pill ok">INSTANT CLIENT-SIDE PKZIP (12 FILES)</span>
+            <h2 style="margin:10px 0 4px;font-size:21px;">Pipedream Emergency Incident &amp; n8n Cutover Kit</h2>
+            <div class="pe-price">$19 <small>one-time · tailored to your live audit above</small></div>
+          </div>
+          <ul class="pe-list">
+            <li><strong>Tailored Incident Runbook &amp; CSV Rotation Tracker</strong> pre-filled with your exact audited providers &amp; revoke URLs</li>
+            <li><strong><code>02-audit-exposed-secrets.sh</code></strong> runnable repo/<code>.env</code> grep scanner for <code>*.pipedream.net</code> &amp; 14 static key prefixes</li>
+            <li><strong><code>03-migrated-workflow.n8n.json</code></strong> ready-to-import hardened n8n workflow from your session</li>
+            <li><strong>Hardened n8n 2.x <code>docker-compose.yml</code> + <code>Caddyfile</code></strong> (Postgres 16, Redis queue, VPN-locked UI, CVE-2026-21858 mitigations)</li>
+            <li><strong><code>06-cloudflare-worker-webhook-shim.js</code></strong> drop-in edge proxy replacing dead <code>*.m.pipedream.net</code> URLs (preserves Stripe/GitHub/Shopify/Slack HMAC headers!)</li>
+            <li><strong>SOC2/Customer Breach Notice Template</strong> + <strong>Perplexity Connector Recovery Guide</strong> + <strong>Dec 3–5 Forensic Audit-Log Queries</strong></li>
+          </ul>
+
+          <div class="pe-wallet-box">
+            <div style="font-weight:800;color:#fff;">Pay $19 USDC/USDT (Base / Polygon / Arbitrum / ETH) or Solana USDC / 0.08 SOL:</div>
+            <div class="pe-wallet-row">
+              <div>
+                <div style="font-size:10px;color:var(--muted);font-weight:700;">EVM (BASE / POLYGON / ARB / ETH)</div>
+                <div class="pe-addr">0xa32816145ddB4c141E635022fE50917f3ec4b978</div>
+              </div>
+              <button type="button" class="pe-btn sm" data-copy="0xa32816145ddB4c141E635022fE50917f3ec4b978">Copy EVM</button>
+            </div>
+            <div class="pe-wallet-row">
+              <div>
+                <div style="font-size:10px;color:var(--muted);font-weight:700;">SOLANA (USDC SPL OR ≥ 0.08 SOL)</div>
+                <div class="pe-addr">7dhXhA8b3CPP8oZDK8kF74jPWmHnwK8ykDUNyFZecce4</div>
+              </div>
+              <button type="button" class="pe-btn sm" data-copy="7dhXhA8b3CPP8oZDK8kF74jPWmHnwK8ykDUNyFZecce4">Copy SOL</button>
+            </div>
+          </div>
+
+          <div class="pe-input-row">
+            <select id="pay-chain" class="pe-select" aria-label="Payment network">
+              <option value="base">Base (USDC)</option>
+              <option value="polygon">Polygon (USDC/USDT)</option>
+              <option value="arbitrum">Arbitrum (USDC/USDT)</option>
+              <option value="ethereum">Ethereum (USDC/USDT)</option>
+              <option value="solana">Solana (USDC / SOL)</option>
+            </select>
+            <input id="pay-tx-hash" class="pe-input" type="text" placeholder="Paste tx hash (0x...) or Solana signature" />
+          </div>
+          <div class="pe-btn-row">
+            <button type="button" id="verify-tx-btn" class="pe-btn emerald">Verify On-Chain &amp; Unlock ZIP</button>
+            <button type="button" id="dl-kit-zip-btn" class="pe-btn primary" style="display:none;">Download Kit ZIP Again</button>
+            <a class="pe-btn sm" href="https://morswitch.netlify.app/#dfy-sprint" target="_blank" rel="noopener">Prefer Card / Invoice? ↗</a>
+          </div>
+          <div id="verify-status" class="pe-status"></div>
+        </div>
+
+        <!-- $299 RESCUE SPRINT -->
+        <div class="pe-pricing-card">
+          <div>
+            <span class="pe-pill crit">24-HOUR EMERGENCY RESCUE</span>
+            <h2 style="margin:10px 0 4px;font-size:21px;">Done-For-You Pipedream → Hardened n8n Rescue Sprint</h2>
+            <div class="pe-price">$299 <small>fixed flat fee · delivered in &lt;24 hours</small></div>
+          </div>
+          <p style="font-size:13px;color:var(--muted);margin:0;line-height:1.55;">
+            For agencies, SaaS teams, and ops leads with broken production webhooks right now who cannot afford a weekend outage.
+          </p>
+          <ul class="pe-list">
+            <li>Complete static-key rotation audit &amp; Dec 3–5 forensic log check across Stripe, OpenAI, Supabase, AWS &amp; GitHub</li>
+            <li>Deploy hardened single-tenant n8n (Railway or your VPS) with Postgres 16, Redis queue &amp; VPN-restricted editor UI</li>
+            <li>Migrate up to <strong>5 mission-critical Pipedream workflows</strong> + Cloudflare Worker webhook compatibility shim</li>
+            <li>Full <code>stackbay-mcp</code> security sign-off (zero plaintext keys, zero unauthenticated webhook-to-LLM DoW exposure)</li>
+            <li>Clean B2B invoice / Card checkout or direct Base/Polygon/Solana USDC settlement</li>
+          </ul>
+          <div class="pe-btn-row" style="margin-top:auto;">
+            <a class="pe-btn danger" href="https://morswitch.netlify.app/#dfy-sprint" target="_blank" rel="noopener">Book $299 Rescue Sprint (Card / Invoice) ↗</a>
+            <a class="pe-btn" href="mailto:or@spley.app?subject=PipeExit%2024h%20Emergency%20Pipedream-to-n8n%20Rescue%20Sprint%20($299)">Email or@spley.app</a>
+          </div>
+          <div style="font-size:11px;color:var(--muted);border-top:1px solid var(--border);padding-top:10px;">
+            Sibling Hardened Tools: <a href="https://stackbay.netlify.app" target="_blank" rel="noopener">StackBay (n8n Auditor)</a> ·
+            <a href="https://spleyapp.github.io/quantum-vault/" target="_blank" rel="noopener">QuantumVault (BTC/EVM/PQC)</a> ·
+            <a href="https://spleyapp.github.io/rocket-exit/" target="_blank" rel="noopener">RocketExit (Dec 5–31 Shutdown)</a> ·
+            <a href="https://spleyapp.github.io/">Spley Hub</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="pe-footer">
+      <div><strong>PipeExit</strong> · Independent Incident-Response Tool by <a href="https://spleyapp.github.io/">Spley Ventures</a> · Not affiliated with Pipedream or n8n.</div>
+      <div class="mono">100% Static Client-Side · Zero Server Logs · Contact: <a href="mailto:or@spley.app">or@spley.app</a></div>
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

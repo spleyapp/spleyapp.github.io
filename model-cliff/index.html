@@ -1,0 +1,409 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ModelCliff — OpenAI Triple API Cliff Scanner &amp; Zero-Downtime Migration Kit (Dec 11 / Jan 6 / Jan 14)</title>
+  <meta name="description" content="100% browser-local scanner for OpenAI's Dec 11 (gpt-5/o3 + Flex tier), Jan 6 (tts-1 /v1/audio/speech REST shutdown), and Jan 14 (gpt-4o/4.1 -> gpt-6-luna temperature+tools break) cutoffs. Download tailored TS/Python migration adapters instantly." />
+  <link rel="canonical" href="https://spleyapp.github.io/model-cliff/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://spleyapp.github.io/model-cliff/" />
+  <meta property="og:title" content="ModelCliff — OpenAI Triple API Cliff Scanner (Dec 11 / Jan 6 / Jan 14)" />
+  <meta property="og:description" content="Scan your TS/Python/.env code 100% locally for dying gpt-5/o3, /v1/audio/speech REST death, and gpt-6-luna temperature+tools breaks." />
+  <meta property="og:image" content="https://spleyapp.github.io/model-cliff/og-card.svg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ModelCliff — OpenAI Triple API Cliff Scanner &amp; Migration Kit" />
+  <meta name="twitter:description" content="Dec 11 gpt-5/o3, Jan 6 tts-1 REST death, Jan 14 gpt-4o -> gpt-6-luna reasoning break. 100% client-side scanner + instant TS/Python drop-in shims." />
+  <meta name="twitter:image" content="https://spleyapp.github.io/model-cliff/og-card.svg" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="urgent-strip">
+    <strong>TRIPLE API CLIFF ACTIVE:</strong>
+    Dec 11 <code>gpt-5/o3</code> hard shutdown &bull; Jan 6 <code>/v1/audio/speech</code> REST death &bull; Jan 14 <code>gpt-4o/4.1 &rarr; gpt-6-luna</code> schema break.
+    <a href="#scanner">Run 100% Local Audit &darr;</a>
+  </div>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>ModelCliff</span>
+        <span class="brand-badge">DEC 2026</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#scanner">Free Local Scanner</a>
+        <a href="#estimator">Cost &amp; TTS Delta</a>
+        <a href="#peek-kit">Peek Inside Kit</a>
+        <a href="#mcp">IDE MCP Server</a>
+        <a class="nav-cta" href="#checkout">Get Migration Kit ($19)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Live Triple Cliff Countdowns -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero-eyebrow">&#x2713; 100% Client-Side Browser Engine &bull; Zero Code Uploaded &bull; Instant PKZIP Delivery</div>
+        <h1>Survive OpenAI&rsquo;s <span class="hl-red">Triple API Cliff</span> &amp; <span class="hl-amber">gpt-6-luna</span> Schema Break</h1>
+        <p class="hero-sub">
+          Three hard cutoffs hit production AI apps back-to-back: <strong>Dec 11</strong> kills <code>gpt-5</code>/<code>o3</code> + Flex tier,
+          <strong>Jan 6</strong> kills the entire <code>/v1/audio/speech</code> REST endpoint (forcing stateful WebSocket PCM), and
+          <strong>Jan 14</strong> kills <code>gpt-4o</code>/<code>gpt-4.1</code> while <code>gpt-6-luna</code> defaults reasoning ON &mdash; breaking existing <code>temperature</code> + <code>tools</code> calls.
+        </p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#scanner">Audit My Code Free (Local)</a>
+          <a class="btn btn-cyan" href="#checkout">Unlock Full TS/Python Migration Kit &mdash; $19</a>
+          <a class="btn btn-ghost" href="#dfy-sprint">24h Emergency Migration Sprint ($299)</a>
+        </div>
+
+        <div class="cliff-grid" aria-label="Live shutdown countdowns">
+          <article class="cliff-card crit">
+            <div class="cliff-top">
+              <span class="cliff-date">CLIFF 1 &bull; DEC 11, 2026</span>
+              <span class="pill pill-crit">CRITICAL</span>
+            </div>
+            <div class="cliff-countdown" id="cd-dec11">6d 00h 00m</div>
+            <div class="cliff-models">gpt-5* &bull; o3 &bull; o3-pro &bull; flex tier</div>
+            <p class="cliff-desc">Hard 404 cutoff. <code>-pro</code> requires Responses API <code>reasoning.mode:"pro"</code>; <code>service_tier:"flex"</code> removed on <code>gpt-6.2-sol</code>.</p>
+          </article>
+
+          <article class="cliff-card info">
+            <div class="cliff-top">
+              <span class="cliff-date">REROUTE &bull; DEC 15, 2026</span>
+              <span class="pill pill-cyan">HIGH</span>
+            </div>
+            <div class="cliff-countdown" id="cd-dec15">10d 00h 00m</div>
+            <div class="cliff-models">gemini-4-argon &rarr; silent reroute</div>
+            <p class="cliff-desc">Unpinned <code>gemini-4-argon</code> aliases silently reroute, risking structured-output JSON &amp; latency drift.</p>
+          </article>
+
+          <article class="cliff-card crit">
+            <div class="cliff-top">
+              <span class="cliff-date">CLIFF 2 &bull; JAN 6, 2027</span>
+              <span class="pill pill-crit">PROTOCOL DEATH</span>
+            </div>
+            <div class="cliff-countdown" id="cd-jan6">32d 00h 00m</div>
+            <div class="cliff-models">tts-1 &bull; tts-1-hd &bull; /v1/audio/speech</div>
+            <p class="cliff-desc">REST TTS endpoint dies completely. <code>gpt-realtime-2.1-mini</code> only runs over stateful WebSocket raw PCM &mdash; use our REST shim.</p>
+          </article>
+
+          <article class="cliff-card warn">
+            <div class="cliff-top">
+              <span class="cliff-date">CLIFF 3 &bull; JAN 14, 2027</span>
+              <span class="pill pill-warn">SCHEMA BREAK</span>
+            </div>
+            <div class="cliff-countdown" id="cd-jan14">40d 00h 00m</div>
+            <div class="cliff-models">gpt-4o* &bull; gpt-4.1* &bull; ft:* fine-tunes</div>
+            <p class="cliff-desc"><code>gpt-6-luna</code> enables reasoning ON by default &mdash; rejects <code>temperature</code> + <code>tools</code> unless <code>reasoning_effort:"none"</code> is injected.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive 100% Local Code Scanner -->
+    <section class="section" id="scanner">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>1. Free Browser-Local Triple-Cliff Code Scanner</h2>
+            <p class="section-sub">Paste TypeScript, JavaScript, Python, JSON, or <code>.env</code> snippets &mdash; or drag &amp; drop local source files. Nothing ever leaves your browser tab.</p>
+          </div>
+          <div class="demo-bar">
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-demo-saas">Load SaaS Voice + Chat Demo (All 3 Cliffs)</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-demo-py">Load Python Agent Fleet Demo</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-clear">Clear</button>
+          </div>
+        </div>
+
+        <div class="scanner-grid">
+          <div class="panel">
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Drop source files or click to select">
+              <input type="file" id="file-picker" multiple accept=".ts,.tsx,.js,.jsx,.mjs,.cjs,.py,.json,.env,.yaml,.yml,.txt" hidden />
+              <p><strong>Drag &amp; drop files here</strong> (or click to pick local <code>.ts/.py/.env</code> files) &mdash; parsed purely in browser RAM.</p>
+            </div>
+
+            <textarea
+              id="code-input"
+              class="code-input"
+              spellcheck="false"
+              placeholder="Paste your OpenAI/Gemini API code, .env, or model config here..."
+            ></textarea>
+
+            <div class="scanner-footer">
+              <span class="privacy-note" id="scan-source-label">&#x1F512; Local RAM only &bull; Zero network calls</span>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-json">Copy Audit JSON</button>
+                <button type="button" class="btn btn-primary btn-sm" id="btn-run-scan">Run Audit Now</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel" aria-live="polite">
+            <div class="grade-banner">
+              <div class="grade-badge grade-F" id="grade-badge">F</div>
+              <div>
+                <div style="font-weight:800;font-size:1.06rem;color:#fff;" id="grade-title">Run scan to compute Cliff Risk Grade</div>
+                <div style="font-size:0.84rem;color:var(--muted);" id="grade-meta">Detects Dec 11, Dec 15, Jan 6 REST death, Jan 14 temperature+tools break, Flex removal &amp; ft:* fine-tunes.</div>
+              </div>
+            </div>
+
+            <div class="flag-chips" id="flag-chips"></div>
+            <div class="findings-list" id="findings-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cost & TTS Delta Estimator -->
+    <section class="section" id="estimator">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>2. Monthly Bill Blowup &amp; Jan-6 TTS Replacement Estimator</h2>
+            <p class="section-sub">Model what happens when <code>gpt-6-luna</code> defaults reasoning ON (3&times; hidden output tokens) and <code>/v1/audio/speech</code> forces WebSocket Realtime PCM billing.</p>
+          </div>
+        </div>
+
+        <div class="calc-grid">
+          <div class="panel">
+            <div class="slider-row">
+              <label for="slider-chat">
+                <span>Monthly Chat/Agent Volume</span>
+                <span class="slider-val" id="val-chat">50M tokens/mo</span>
+              </label>
+              <input type="range" id="slider-chat" min="0" max="500" step="5" value="50" />
+            </div>
+
+            <div class="slider-row">
+              <label for="slider-tts">
+                <span>Monthly TTS Audio Volume</span>
+                <span class="slider-val" id="val-tts">5M chars/mo</span>
+              </label>
+              <input type="range" id="slider-tts" min="0" max="100" step="1" value="5" />
+            </div>
+
+            <label class="toggle-row" for="toggle-flex">
+              <input type="checkbox" id="toggle-flex" checked />
+              <span>Currently using <code>service_tier: "flex"</code> (killed on <code>gpt-6.2-sol</code> Dec 11)</span>
+            </label>
+
+            <div style="margin-top:16px;padding:12px;border-radius:10px;background:var(--bg-elev);border:1px solid var(--border);font-size:0.84rem;color:var(--muted);">
+              <strong style="color:#fff;">Zero-WebSocket Jan 6 Escape Hatch:</strong>
+              Swap <code>openai.audio.speech.create</code> to <strong>ElevenLabs Flash v2.5</strong> OR self-host 100% OpenAI-compatible <strong>Kokoro-FastAPI</strong> on Railway.
+              <div style="margin-top:8px;">
+                <a class="btn btn-ghost btn-sm" href="https://railway.com?referralCode=9ObSep" target="_blank" rel="noopener noreferrer">
+                  Deploy Kokoro-FastAPI on Railway ($20 free credit &nearr;)
+                </a>
+                <span style="display:block;font-size:0.74rem;margin-top:4px;color:var(--muted);">Transparent note: affiliate link &mdash; gives you $20 Railway Pro credit.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <div class="kpi-label">Unpatched gpt-6-luna Bill</div>
+                <div class="kpi-num danger" id="kpi-unpatched">$490/mo</div>
+                <div class="kpi-sub">Reasoning ON by default inflates hidden output tokens</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">With ModelCliff Middleware</div>
+                <div class="kpi-num good" id="kpi-patched">$240/mo</div>
+                <div class="kpi-sub" id="kpi-chat-saved">Saves $250/mo via reasoning_effort:"none"</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">OpenAI Realtime WS PCM</div>
+                <div class="kpi-num danger" id="kpi-realtime">$180/mo</div>
+                <div class="kpi-sub">Mandatory Jan 6 WebSocket rewrite + audio tokens</div>
+              </div>
+              <div class="kpi-card">
+                <div class="kpi-label">ElevenLabs / Kokoro REST Shim</div>
+                <div class="kpi-num good" id="kpi-tts-alt">$60 / $14/mo</div>
+                <div class="kpi-sub" id="kpi-tts-saved">Saves $120/mo vs Realtime WS (zero WS rewrite)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Peek Inside Paid Migration Kit -->
+    <section class="section" id="peek-kit">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>3. Peek Inside the Paid Triple-Cliff Migration Kit (10 Production Files)</h2>
+            <p class="section-sub">Inspect real production TypeScript &amp; Python code bundled inside the instant ZIP download before you buy. Your live scan report is also embedded as <code>AUDIT-REPORT.json</code>.</p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="tabs" role="tablist" aria-label="Migration kit file previews">
+            <button type="button" class="tab-btn active" data-preview="tsMiddleware">adapters/ts/gpt6-luna-middleware.ts</button>
+            <button type="button" class="tab-btn" data-preview="tsTtsShim">adapters/ts/tts-speech-compat-shim.ts</button>
+            <button type="button" class="tab-btn" data-preview="pyMiddleware">adapters/python/gpt6_luna_middleware.py</button>
+            <button type="button" class="tab-btn" data-preview="pyTtsShim">adapters/python/tts_speech_compat_shim.py</button>
+            <button type="button" class="tab-btn" data-preview="codemod">scripts/codemod-model-cliff.mjs</button>
+          </div>
+          <pre class="preview-code" id="preview-code"></pre>
+
+          <ul class="kit-manifest" aria-label="All 10 files included in ZIP">
+            <li>&#x2713; README-TRIPLE-CLIFF-RUNBOOK.md (tailored)</li>
+            <li>&#x2713; adapters/ts/gpt6-luna-middleware.ts</li>
+            <li>&#x2713; adapters/python/gpt6_luna_middleware.py</li>
+            <li>&#x2713; adapters/ts/tts-speech-compat-shim.ts</li>
+            <li>&#x2713; adapters/python/tts_speech_compat_shim.py</li>
+            <li>&#x2713; scripts/codemod-model-cliff.mjs (0-dep CLI)</li>
+            <li>&#x2713; prompts/claude-cursor-migration-prompts.md</li>
+            <li>&#x2713; checklists/FINE-TUNE-AND-FLEX-FALLBACK.md</li>
+            <li>&#x2713; AUDIT-REPORT.json (your live scan output)</li>
+            <li>&#x2713; COMMERCIAL-LICENSE.txt (perpetual)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Zero-Server On-Chain Checkout + $299 Emergency Sprint -->
+    <section class="section" id="checkout">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2>4. Instant Zero-Server Checkout &amp; 24h Emergency Migration Sprint</h2>
+            <p class="section-sub">Pay on-chain in 15 seconds (Base / Polygon / Arbitrum / Ethereum USDC or Solana SOL/USDC) &mdash; verified live against public mainnet RPC directly in your browser to unlock immediate PKZIP download.</p>
+          </div>
+        </div>
+
+        <div class="checkout-grid">
+          <div class="panel">
+            <div class="tier-cards">
+              <div class="tier-card selected" id="tier-solo" data-tier="solo" data-usd="19" role="button" tabindex="0">
+                <div class="tier-name">SOLO DEVELOPER KIT</div>
+                <div class="tier-price">$19 <span style="font-size:0.8rem;color:var(--muted);font-weight:400;">one-time</span></div>
+                <p class="tier-desc">All 10 TS/Python adapters, 0-dep repo codemod, Claude/Cursor prompts &amp; commercial license for 1 org.</p>
+              </div>
+              <div class="tier-card" id="tier-team" data-tier="team" data-usd="49" role="button" tabindex="0">
+                <div class="tier-name">TEAM &amp; AGENCY KIT</div>
+                <div class="tier-price">$49 <span style="font-size:0.8rem;color:var(--muted);font-weight:400;">one-time</span></div>
+                <p class="tier-desc">Unlimited client repos &amp; multi-service commercial rights + full fine-tune &amp; Flex-tier cutover runbooks.</p>
+              </div>
+            </div>
+
+            <div class="chain-tabs" role="tablist" aria-label="Payment network">
+              <button type="button" class="tab-btn active" data-chain="base">Base USDC (~$0.001 fee)</button>
+              <button type="button" class="tab-btn" data-chain="polygon">Polygon USDC / USDC.e</button>
+              <button type="button" class="tab-btn" data-chain="arbitrum">Arbitrum USDC</button>
+              <button type="button" class="tab-btn" data-chain="ethereum">Ethereum USDC</button>
+              <button type="button" class="tab-btn" data-chain="solana">Solana SOL / USDC</button>
+            </div>
+
+            <div class="wallet-box">
+              <div>
+                <div style="font-size:0.75rem;color:var(--muted);margin-bottom:2px;" id="pay-instruction">
+                  Send <strong>$19 USDC</strong> on <strong>Base Mainnet</strong> to:
+                </div>
+                <div class="wallet-addr" id="wallet-addr">0xa32816145ddB4c141E635022fE50917f3ec4b978</div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-copy-wallet">Copy Address</button>
+                <button type="button" class="btn btn-cyan btn-sm" id="btn-metamask">1-Click MetaMask USDC</button>
+              </div>
+            </div>
+
+            <div class="tx-row">
+              <input
+                type="text"
+                id="tx-hash-input"
+                class="tx-input"
+                placeholder="Paste confirmed tx hash (0x... or Solana signature) to verify &amp; download ZIP"
+              />
+              <button type="button" class="btn btn-mint" id="btn-verify-tx">Verify &amp; Unlock ZIP</button>
+            </div>
+
+            <div class="verify-status" id="verify-status" role="status"></div>
+
+            <div style="margin-top:14px;font-size:0.8rem;color:var(--muted);">
+              Prefer corporate credit card / Stripe invoice for the $19/$49 kit?
+              Email <a href="mailto:or@spley.app?subject=ModelCliff%20Card%20Invoice%20Kit%20Request">or@spley.app</a> or use our
+              <a href="https://morswitch.netlify.app/#dfy-sprint" target="_blank" rel="noopener noreferrer">Card / Invoice Fast-Track &nearr;</a>.
+            </div>
+          </div>
+
+          <aside class="dfy-box" id="dfy-sprint">
+            <div>
+              <span class="pill pill-cyan">DONE-FOR-YOU ENGINEERING</span>
+              <h3 style="margin:10px 0 6px;font-size:1.35rem;color:#fff;">$299 &mdash; 24-Hour Emergency Migration Sprint</h3>
+              <p style="margin:0 0 12px;font-size:0.88rem;color:var(--muted);">
+                Running production traffic on <code>gpt-5</code>, <code>o3-pro</code>, <code>tts-1</code>, or <code>gpt-4o</code> and cannot afford a Dec 11 or Jan 6 outage? We ship a tested PR directly to your repo within 24 hours.
+              </p>
+              <ul class="dfy-list">
+                <li>Full repo audit + automated codemod across TS/JS/Python services</li>
+                <li>Drop-in <code>gpt-6-luna</code> middleware (fixes <code>temperature</code> + <code>tools</code> &amp; 3&times; token blowup)</li>
+                <li><code>/v1/audio/speech</code> REST shim to ElevenLabs Flash v2.5 or self-hosted Kokoro-FastAPI</li>
+                <li><code>gpt-5-pro</code> / <code>o3-pro</code> Responses API migration + regression test suite</li>
+                <li>Card, ACH/Wire Invoice, or USDC/SOL accepted &mdash; zero downtime cutover</li>
+              </ul>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:9px;">
+              <a class="btn btn-primary" href="https://morswitch.netlify.app/#dfy-sprint" target="_blank" rel="noopener noreferrer">
+                Book $299 Emergency Sprint (Card / Invoice) &nearr;
+              </a>
+              <a class="btn btn-ghost" href="mailto:or@spley.app?subject=ModelCliff%20%24299%2024h%20Emergency%20Migration%20Sprint">
+                Email Engineering Directly: or@spley.app
+              </a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Official MCP Server #8 Integration -->
+    <section class="section" id="mcp">
+      <div class="container">
+        <div class="mcp-banner">
+          <div>
+            <span class="pill pill-mint">OFFICIAL MCP REGISTRY SERVER</span>
+            <h3 style="margin:8px 0 5px;color:#fff;font-size:1.25rem;">Run ModelCliff Directly Inside Claude Code, Cursor &amp; Windsurf</h3>
+            <p style="margin:0;color:var(--muted);font-size:0.9rem;max-width:650px;">
+              Install <strong><code>io.github.spleyapp/model-cliff-mcp</code></strong> (zero-dependency local stdio MCP) so your coding agent automatically audits repos, rewrites dying model IDs, and verifies <code>gpt-6-luna</code> payloads before Dec 11.
+            </p>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-start;">
+            <code class="cmd-chip">npx -y github:spleyapp/model-cliff-mcp</code>
+            <a href="https://github.com/spleyapp/model-cliff-mcp" target="_blank" rel="noopener noreferrer" style="font-size:0.84rem;">
+              View GitHub Repo &amp; Claude/Cursor Setup &nearr;
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong style="color:#fff;">ModelCliff</strong> by Spley Ventures &bull; 100% Client-Side Zero-Upload Audit Tool &bull; Non-Custodial Mainnet Verification
+        <div style="font-size:0.78rem;margin-top:4px;">
+          EVM USDC: <code>0xa32816145ddB4c141E635022fE50917f3ec4b978</code> &bull;
+          Solana: <code>7dhXhA8b3CPP8oZDK8kF74jPWmHnwK8ykDUNyFZecce4</code>
+        </div>
+      </div>
+      <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+        <a href="https://spleyapp.github.io/" target="_blank" rel="noopener noreferrer">All Migration Tools</a>
+        <a href="https://stackbay.netlify.app" target="_blank" rel="noopener noreferrer">StackBay</a>
+        <a href="https://morswitch.netlify.app" target="_blank" rel="noopener noreferrer">MorSwitch</a>
+        <a href="mailto:or@spley.app">or@spley.app</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
