@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuantumVault — Multi-Chain Exposed-Pubkey &amp; ECC/PQC Hygiene Auditor (BTC, EVM, SOL, SSH, TLS, JWT)</title>
+  <meta name="description" content="100% client-side, read-only quantum-hygiene auditor checking Bitcoin P2PK/Taproot/reused UTXOs, EVM nonce>0 secp256k1 pubkey exposure, Solana Ed25519 keys, and OpenSSH 9.9 / Nginx ML-KEM-768 configs. Zero wallet connect." />
+  <link rel="canonical" href="https://spleyapp.github.io/quantum-vault/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://spleyapp.github.io/quantum-vault/" />
+  <meta property="og:title" content="QuantumVault — Are Your secp256k1 / Ed25519 / P-256 Public Keys Already Exposed?" />
+  <meta property="og:description" content="100% read-only client-side scanner for Bitcoin (mempool.space), ETH/Base/Arb/Polygon nonces, Solana Ed25519, and OpenSSH/Nginx/JWT PQC configs." />
+  <meta property="og:image" content="https://spleyapp.github.io/quantum-vault/og-card.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="QuantumVault — Multi-Chain Exposed-Pubkey &amp; DevOps PQC Auditor" />
+  <meta name="twitter:description" content="Check exposed BTC P2PK/Taproot/reused addresses, EVM nonce>0 pubkeys, Solana Ed25519 &amp; OpenSSH/Nginx PQC — 100% in-browser, zero wallet-connect." />
+  <meta name="twitter:image" content="https://spleyapp.github.io/quantum-vault/og-card.png" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="qv-trust-bar">
+    ✓ 100% READ-ONLY CLIENT-SIDE AUDITOR — ZERO WALLET CONNECT • ZERO PRIVATE KEYS • ZERO BACKEND TELEMETRY
+  </div>
+
+  <header class="qv-nav">
+    <a class="qv-brand" href="./">
+      <span class="qv-mark">QV</span>
+      <span>QuantumVault</span>
+    </a>
+    <nav class="qv-nav-links">
+      <a href="#scanner">Live Auditor</a>
+      <a href="#survival-pack">PQC Survival Pack ($9 / $29)</a>
+      <a href="https://spleyapp.github.io/">All 10 Spley Tools</a>
+    </nav>
+    <a class="qv-btn" href="#survival-pack">Get PQC Survival Pack — $29</a>
+  </header>
+
+  <main class="qv-wrap">
+    <section class="qv-hero">
+      <div class="qv-kicker">DEC 2026 PQC HYGIENE • NSA/CISA ADVISORY • ZERO FEARMONGERING, PURE MATH</div>
+      <h1>Is Your <span>secp256k1 / Ed25519 / P-256</span> Public Key Already Exposed On-Chain?</h1>
+      <p>
+        Hash-shielded unspent Bitcoin SegWit (<code>bc1q</code>) and <code>nonce=0</code> EVM addresses hide your public key behind cryptographic hashes — whereas <strong>P2PK, Taproot (<code>bc1p</code>), reused Bitcoin addresses, any EVM address with <code>nonce &gt; 0</code>, and standard Solana accounts</strong> permanently expose raw elliptic-curve public keys on-chain. Audit your wallets &amp; OpenSSH/Nginx/JWT configs live in your browser in 3 seconds.
+      </p>
+      <div class="qv-hero-stats">
+        <span class="qv-pill ok">● Live mempool.space BTC API</span>
+        <span class="qv-pill ok">● Live ETH + Base + Arb + Polygon Nonce RPC</span>
+        <span class="qv-pill ok">● Live Solana Ed25519 RPC</span>
+        <span class="qv-pill">100% Browser-Local SSH / Nginx / JWT PQC Linter</span>
+      </div>
+    </section>
+
+    <section id="scanner" class="qv-panel">
+      <div class="qv-tabs">
+        <button type="button" class="qv-tab active" data-mode="wallet">1. Multi-Chain Exposed-Pubkey Scanner (BTC / EVM / SOL)</button>
+        <button type="button" class="qv-tab" data-mode="devops">2. Local DevOps PQC Config Auditor (SSH / Nginx / JWT)</button>
+      </div>
+
+      <!-- TAB 1: WALLET SCANNER -->
+      <div id="pane-wallet">
+        <div class="qv-demos">
+          <span class="qv-demo-lbl">LIVE 1-CLICK EXAMPLES:</span>
+          <button type="button" class="qv-demo-btn" data-sample-addr="1A1zP1eP5QGefi2DMPTfTL5SLmv7DivfNa">Satoshi Genesis (BTC P2PK)</button>
+          <button type="button" class="qv-demo-btn" data-sample-addr="34xp4vRoCGJym3xR7yCVPFHoCNxv4Twseo">Reused Whale (248k BTC)</button>
+          <button type="button" class="qv-demo-btn" data-sample-addr="bc1p5d7rjq7g6rdk2yhzks9smlaqtedr4dekq08ge8ztwac72sfr9rusxg3297">Taproot bc1p (Exposed)</button>
+          <button type="button" class="qv-demo-btn" data-sample-addr="bc1qwp8yaur7u99hdqny4pefvm5tyadhx7mwg68kh6">Clean SegWit bc1q (Grade A)</button>
+          <button type="button" class="qv-demo-btn" data-sample-addr="0xd8dA6BF26964aF9D7eEd9e03E53415D37aA96045">Vitalik EVM (4-Chain)</button>
+          <button type="button" class="qv-demo-btn" data-sample-addr="7dhXhA8b3CPP8oZDK8kF74jPWmHnwK8ykDUNyFZecce4">Solana Ed25519</button>
+        </div>
+        <textarea id="wallet-input" class="qv-textarea" placeholder="Paste any Bitcoin (1.../3.../bc1q.../bc1p...), Ethereum/Base/Arb/Polygon (0x...), or Solana address — one per line for batch portfolio scan (free: up to 3 addresses; $9/$29 unlocks unlimited batch + export)..."></textarea>
+        <div class="qv-input-row" style="margin-top:10px;align-items:center;">
+          <button type="button" class="qv-btn" id="btn-scan-wallets">Run Live Read-Only Exposure Scan →</button>
+          <button type="button" class="qv-btn secondary" id="btn-demo-portfolio">Load 4-Chain Demo Portfolio</button>
+          <span id="scan-status" class="mono" style="font-size:12px;color:var(--muted);"></span>
+        </div>
+        <div id="wallet-results" class="qv-results"></div>
+      </div>
+
+      <!-- TAB 2: DEVOPS PQC AUDITOR -->
+      <div id="pane-devops" class="hidden">
+        <div class="qv-demos">
+          <span class="qv-demo-lbl">LOAD SAMPLE CONFIG:</span>
+          <button type="button" class="qv-demo-btn" data-sample-devops="ssh">Legacy ~/.ssh/config (P-256)</button>
+          <button type="button" class="qv-demo-btn" data-sample-devops="nginx">Nginx TLS 1.2/1.3 (prime256v1)</button>
+          <button type="button" class="qv-demo-btn" data-sample-devops="jwt">ES256 JWT Token</button>
+        </div>
+        <textarea id="devops-input" class="qv-textarea" style="min-height:130px;" placeholder="Paste ~/.ssh/config, ssh-keygen -l output, nginx.conf TLS directives, or a JWT token (processed 100% locally in your browser memory)..."></textarea>
+        <div class="qv-input-row" style="margin-top:10px;">
+          <button type="button" class="qv-btn" id="btn-scan-devops">Audit PQC Config Locally →</button>
+        </div>
+        <div id="devops-results" class="qv-results"></div>
+      </div>
+    </section>
+
+    <section id="survival-pack">
+      <div class="qv-kicker" style="color:var(--cyan);background:rgba(56,189,248,0.12);border-color:rgba(56,189,248,0.4);">ZERO-SERVER ON-CHAIN UNLOCK • INSTANT CLIENT-SIDE PKZIP</div>
+      <h2 style="font-size:clamp(24px,3vw,34px);margin:10px 0 8px;letter-spacing:-0.03em;">Upgrade Your Wallet &amp; Infrastructure PQC Hygiene in 15 Minutes</h2>
+      <p style="color:var(--muted);margin:0;font-size:15px;max-width:780px;">Verify Base, Polygon, Arbitrum USDC or Solana SOL/USDC directly against public mainnet RPCs in your browser — zero signup, zero custody, immediate ZIP download.</p>
+
+      <div class="qv-grid-3">
+        <article class="qv-tier">
+          <div class="mono" style="font-size:11px;color:var(--emerald);font-weight:800;">IMPULSE UNLOCK</div>
+          <h3>Multi-Wallet Exposure Report</h3>
+          <div class="qv-price">$9 <span>one-time • instant</span></div>
+          <ul>
+            <li>Unlocks unlimited batch scanning (50+ BTC / EVM / SOL wallets at once)</li>
+            <li>Exports clean Markdown + JSON Portfolio Exposure Audit Report</li>
+            <li>Per-chain nonce, UTXO reuse &amp; sweep priority matrix</li>
+          </ul>
+          <button type="button" class="qv-btn secondary" data-pick-tier="report" id="btn-tier-report">Select $9 Report Unlock</button>
+        </article>
+
+        <article class="qv-tier hot">
+          <div class="mono" style="font-size:11px;color:var(--cyan);font-weight:800;">MOST POPULAR • COMPLETE KIT</div>
+          <h3>Multi-Wallet + DevOps PQC Survival Pack ZIP</h3>
+          <div class="qv-price">$29 <span>one-time • perpetual</span></div>
+          <ul>
+            <li>Everything in the $9 Portfolio Exposure Report (live scanned wallets baked in)</li>
+            <li>Drop-in OpenSSH 9.9+ <code>mlkem768x25519</code> client &amp; server configs (safe Git fallback!)</li>
+            <li>Nginx OpenSSL 3.5+ <code>X25519MLKEM768</code> TLS config + JWT checklist + executable verify script</li>
+            <li>Step-by-step zero-mistake BTC &amp; EVM cold-address rotation runbook</li>
+          </ul>
+          <button type="button" class="qv-btn" data-pick-tier="pack" id="btn-tier-pack">Select $29 PQC Survival Pack</button>
+        </article>
+
+        <article class="qv-tier">
+          <div class="mono" style="font-size:11px;color:var(--amber);font-weight:800;">TREASURY &amp; DEVOPS</div>
+          <h3>DAO / Whale Quantum-Hygiene Audit</h3>
+          <div class="qv-price">$199 <span>fixed sprint • 24h</span></div>
+          <ul>
+            <li>Full Safe / Multisig signer EOA &amp; cold-UTXO exposure review</li>
+            <li>CI/SSH/TLS bastion PQC rollout review without breaking legacy Git hosts</li>
+            <li>Card / Corporate Invoice or USDC settlement via <code>or@spley.app</code></li>
+          </ul>
+          <a class="qv-btn secondary" href="https://vaultsentinel.netlify.app/#audit-form" target="_blank" rel="noopener">Book $199 Audit / Card Invoice →</a>
+        </article>
+      </div>
+
+      <div class="qv-peek">
+        <h4>PEEK INSIDE THE $29 SURVIVAL PACK ZIP (7 REAL PRODUCTION FILES GENERATED CLIENT-SIDE):</h4>
+        <div class="qv-peek-list">
+          <div>📄 01-portfolio-exposure-audit.md + .json</div>
+          <div>🔐 02-openssh-9.9-mlkem.ssh_config</div>
+          <div>🌐 03-nginx-openssl35-pqc.conf</div>
+          <div>🪪 04-jwt-pqc-migration-checklist.md</div>
+          <div>🪙 05-btc-evm-fresh-address-rotation-runbook.md</div>
+          <div>🧪 06-verify-pqc-hygiene.sh + COMMERCIAL-LICENSE.txt</div>
+        </div>
+      </div>
+
+      <div class="qv-checkout-box" id="checkout-box">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+          <div>
+            <div class="mono" style="font-size:11px;color:var(--emerald);font-weight:800;">ZERO-SERVER ON-CHAIN VERIFICATION</div>
+            <h3 style="margin:4px 0 0;font-size:19px;" id="checkout-heading">Unlock: Complete PQC Survival Pack ZIP — $29</h3>
+          </div>
+          <a class="qv-btn secondary" href="https://vaultsentinel.netlify.app/#audit-form" target="_blank" rel="noopener">Prefer Card / Invoice? Fast-Track →</a>
+        </div>
+
+        <div class="qv-rail-row" id="rail-row">
+          <button type="button" class="qv-rail active" data-rail="base">Base USDC (~$0.001 gas)</button>
+          <button type="button" class="qv-rail" data-rail="polygon">Polygon USDC</button>
+          <button type="button" class="qv-rail" data-rail="arbitrum">Arbitrum USDC</button>
+          <button type="button" class="qv-rail" data-rail="solana">Solana SOL / USDC</button>
+        </div>
+
+        <div class="mono" style="font-size:12px;color:#cbd5e1;margin-bottom:6px;" id="checkout-instruction">
+          1. Send <strong>$29 USDC</strong> on <strong>BASE</strong> to:
+        </div>
+        <div class="qv-addr-bar">
+          <code id="wallet-target">0xa32816145ddB4c141E635022fE50917f3ec4b978</code>
+          <button type="button" class="qv-btn secondary" style="padding:6px 10px;font-size:11px;" id="btn-copy-wallet">Copy</button>
+          <button type="button" class="qv-btn emerald" style="padding:6px 12px;font-size:11px;" id="btn-wallet-send">⚡ 1-Click Send via Browser Wallet</button>
+        </div>
+
+        <div class="mono" style="font-size:12px;color:#cbd5e1;margin-bottom:6px;">
+          2. Paste confirmed transaction hash / signature (verified live against PublicNode mainnet RPC):
+        </div>
+        <div class="qv-verify-row">
+          <input type="text" id="tx-input" placeholder="0x transaction hash (or Solana base58 signature)..." />
+          <button type="button" class="qv-btn" id="btn-verify-tx">Verify On-Chain &amp; Download ZIP</button>
+        </div>
+        <div id="checkout-status" class="qv-status"></div>
+      </div>
+    </section>
+
+    <section class="qv-cross">
+      <div>
+        <strong style="color:#fff;">Need Deeper DeFi, Prediction-Market &amp; Security Audits?</strong>
+        Explore our sister 100% read-only tools &amp; Official MCP Registry servers (<code>npx -y github:spleyapp/quantum-vault-mcp</code>).
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <a class="qv-btn secondary" href="https://vaultsentinel.netlify.app" target="_blank" rel="noopener">VaultSentinel (DeFi Traps)</a>
+        <a class="qv-btn secondary" href="https://oracleguard.netlify.app" target="_blank" rel="noopener">OracleGuard (UMA Disputes)</a>
+        <a class="qv-btn secondary" href="https://polytax8949.netlify.app" target="_blank" rel="noopener">PolyTax8949 (Dec 31 Harvest)</a>
+        <a class="qv-btn secondary" href="https://spleyapp.github.io/#mega-bundle">$149 All-Tools Mega-Bundle</a>
+      </div>
+    </section>
+
+    <footer class="qv-footer">
+      <div><strong>QuantumVault</strong> by <a href="https://spleyapp.github.io/">Spley Ventures</a> • Contact: <a href="mailto:or@spley.app">or@spley.app</a></div>
+      <div class="mono" style="font-size:11px;margin-top:4px;">EVM: 0xa32816145ddB4c141E635022fE50917f3ec4b978 | Solana: 7dhXhA8b3CPP8oZDK8kF74jPWmHnwK8ykDUNyFZecce4</div>
+      <div style="font-size:11px;opacity:.75;margin-top:4px;">Informational cryptographic hygiene auditor. All lookups execute directly from your browser to public blockchain RPCs (mempool.space &amp; PublicNode).</div>
+    </footer>
+  </main>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
