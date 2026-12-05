@@ -43,3 +43,37 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
     }
   });
 });
+
+
+// Cycle 2 CRO: Live urgent deadline countdowns + anchor-jump filter reset
+(function initUrgentCountdowns() {
+  const targets = [
+    ["cd-dec8", Date.parse("2026-12-08T23:59:59Z")],
+    ["cd-dec11", Date.parse("2026-12-11T23:59:59Z")],
+    ["cd-dec31", Date.parse("2026-12-31T23:59:59Z")]
+  ];
+  const fmt = (ms) => {
+    const diff = Math.max(0, ms - Date.now());
+    const d = Math.floor(diff / 86400000);
+    const h = Math.floor((diff % 86400000) / 3600000);
+    const m = Math.floor((diff % 3600000) / 60000);
+    return `${d}d ${String(h).padStart(2, "0")}h ${String(m).padStart(2, "0")}m left`;
+  };
+  const tick = () => {
+    targets.forEach(([id, ts]) => {
+      const el = document.getElementById(id);
+      if (el) el.textContent = fmt(ts);
+    });
+  };
+  tick();
+  setInterval(tick, 30000);
+})();
+
+document.querySelectorAll(".jump-card").forEach((link) => {
+  link.addEventListener("click", () => {
+    activeCategory = "all";
+    if (searchInput) searchInput.value = "";
+    pills.forEach((p) => p.classList.toggle("active", p.dataset.filter === "all"));
+    applyFilters();
+  });
+});
