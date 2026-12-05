@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="RocketExit — Rocket.new Dec 5 Cutoff to Dec 31 Hosting Shutdown Zero-Downtime Escape Kit">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#060910"/>
+      <stop offset="55%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#190c18"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#fb7185"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#34d399"/>
+    </linearGradient>
+    <linearGradient id="cardGlow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#111a2c"/>
+      <stop offset="100%" stop-color="#090e18"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <circle cx="140" cy="70" r="240" fill="#fb7185" opacity="0.12"/>
+  <circle cx="1060" cy="540" r="270" fill="#38bdf8" opacity="0.11"/>
+  <circle cx="960" cy="110" r="200" fill="#34d399" opacity="0.09"/>
+
+  <!-- Subtle grid -->
+  <g stroke="#94a3b8" stroke-opacity="0.06" stroke-width="1">
+    <line x1="0" y1="126" x2="1200" y2="126"/>
+    <line x1="0" y1="252" x2="1200" y2="252"/>
+    <line x1="0" y1="378" x2="1200" y2="378"/>
+    <line x1="0" y1="504" x2="1200" y2="504"/>
+    <line x1="240" y1="0" x2="240" y2="630"/>
+    <line x1="480" y1="0" x2="480" y2="630"/>
+    <line x1="720" y1="0" x2="720" y2="630"/>
+    <line x1="960" y1="0" x2="960" y2="630"/>
+  </g>
+
+  <!-- Breaking Dec 5 Pill -->
+  <rect x="64" y="58" width="444" height="38" rx="19" fill="#be123c" fill-opacity="0.28" stroke="#fb7185" stroke-opacity="0.65"/>
+  <circle cx="88" cy="77" r="6" fill="#fb7185"/>
+  <text x="106" y="83" fill="#fecdd3" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="800" letter-spacing="1">BREAKING DEC 5 · DEC 31 HOSTING SHUTDOWN</text>
+
+  <!-- Title -->
+  <text x="64" y="168" fill="#ffffff" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif" font-size="66" font-weight="900" letter-spacing="-1.5">RocketExit</text>
+  <rect x="435" y="122" width="215" height="44" rx="10" fill="#10b981" fill-opacity="0.18" stroke="#34d399" stroke-opacity="0.5"/>
+  <text x="454" y="151" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="20" font-weight="800">100% LOCAL SPA</text>
+
+  <text x="64" y="218" fill="#cbd5e1" font-family="-apple-system, BlinkMacSystemFont, Inter, Segoe UI, sans-serif" font-size="27" font-weight="600">Zero-Downtime Rocket.new Export Auditor &amp; 13-File Escape Kit</text>
+  <rect x="64" y="242" width="540" height="4" rx="2" fill="url(#accent)"/>
+
+  <!-- Left Diagnostic Panel -->
+  <rect x="64" y="280" width="560" height="278" rx="16" fill="url(#cardGlow)" stroke="#334155" stroke-width="1.5"/>
+  <text x="90" y="318" fill="#7dd3fc" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="800" letter-spacing="1">ZERO-UPLOAD EXPORT AUDIT (BROWSER-SIDE)</text>
+  <text x="90" y="356" fill="#fda4af" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="700">[CRIT] *.rocket.new / *.builtwithrocket.new URLs</text>
+  <text x="90" y="392" fill="#fcd34d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="700">[HIGH] @dhiwise/* scripts + leaked VITE_ keys</text>
+  <text x="90" y="428" fill="#fcd34d" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="700">[HIGH] Missing SPA rewrites &amp; Auth callbacks</text>
+  <text x="90" y="468" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="17" font-weight="700">[FIX]  13-file Escape Kit PKZIP ($19 USDC/SOL)</text>
+  <text x="90" y="514" fill="#94a3b8" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15">spleyapp.github.io/rocket-exit/ · 24h Rescue $299</text>
+
+  <!-- Right Migration Target Matrix -->
+  <rect x="652" y="280" width="484" height="278" rx="16" fill="url(#cardGlow)" stroke="#38bdf8" stroke-opacity="0.4" stroke-width="1.5"/>
+  <text x="678" y="318" fill="#6ee7b7" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="15" font-weight="800" letter-spacing="1">GENERATED DROP-IN TARGET CONFIGS</text>
+
+  <rect x="678" y="338" width="206" height="58" rx="10" fill="#0c1322" stroke="#34d399" stroke-opacity="0.45"/>
+  <text x="694" y="364" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="18" font-weight="800">Cloudflare Pages</text>
+  <text x="694" y="385" fill="#6ee7b7" font-family="ui-monospace, monospace" font-size="13">$0/mo · wrangler.toml</text>
+
+  <rect x="902" y="338" width="208" height="58" rx="10" fill="#0c1322" stroke="#38bdf8" stroke-opacity="0.4"/>
+  <text x="918" y="364" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="18" font-weight="800">Vercel</text>
+  <text x="918" y="385" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="13">vercel.json SPA rules</text>
+
+  <rect x="678" y="410" width="206" height="58" rx="10" fill="#0c1322" stroke="#38bdf8" stroke-opacity="0.4"/>
+  <text x="694" y="436" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="18" font-weight="800">Railway / Docker</text>
+  <text x="694" y="457" fill="#7dd3fc" font-family="ui-monospace, monospace" font-size="13">Dockerfile + nginx</text>
+
+  <rect x="902" y="410" width="208" height="58" rx="10" fill="#0c1322" stroke="#fbbf24" stroke-opacity="0.4"/>
+  <text x="918" y="436" fill="#ffffff" font-family="-apple-system, sans-serif" font-size="18" font-weight="800">Netlify / Lovable</text>
+  <text x="918" y="457" fill="#fde68a" font-family="ui-monospace, monospace" font-size="13">netlify.toml + DNS</text>
+
+  <rect x="678" y="484" width="432" height="50" rx="10" fill="#10b981" fill-opacity="0.14" stroke="#34d399" stroke-opacity="0.4"/>
+  <text x="698" y="515" fill="#d1fae5" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="16" font-weight="700">strip-rocket-lockin.mjs + Auth &amp; DNS Runbook</text>
+</svg>

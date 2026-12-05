@@ -9,9 +9,9 @@ let activeCategory = "all";
 function applyFilters() {
   const q = (searchInput?.value || "").trim().toLowerCase();
   cards.forEach((card) => {
-    const cat = card.dataset.category || "";
+    const cats = (card.dataset.category || "").trim().split(/\s+/).filter(Boolean);
     const text = card.textContent.toLowerCase();
-    const catMatch = activeCategory === "all" || cat === activeCategory;
+    const catMatch = activeCategory === "all" || cats.includes(activeCategory);
     const textMatch = !q || text.includes(q);
     card.hidden = !(catMatch && textMatch);
   });

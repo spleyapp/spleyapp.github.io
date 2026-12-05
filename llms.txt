@@ -1,8 +1,12 @@
 # Spley Ventures — Unified Live Launch Hub (Dec 2026)
 
-> 9 Live Deterministic AI-Era Security, DeFi, Compliance & 60fps 3D/Audio Developer Tools + 11 PayAI Mainnet x402 Base USDC APIs + Open-Source MCP Servers & CLIs.
+> 11 Live Deterministic AI-Era Security, Quantum/PQC, DeFi, Compliance & 60fps 3D/Audio Developer Tools + 7 Active Official MCP Registry Servers + 10 Live DEV.to Technical Deep Dives + 11 PayAI Mainnet x402 Base USDC APIs.
 
-## Live Production Tools
+## Breaking Dec 5, 2026 Launches (GitHub Pages — 100% Client-Side Read-Only)
+- QuantumVault (Multi-Chain BTC/EVM/SOL Exposed-Pubkey & OpenSSH/Nginx/JWT PQC Auditor): https://spleyapp.github.io/quantum-vault/
+- RocketExit (Rocket.new Dec 5 AI Cutoff -> Dec 31 Hosting Shutdown Zero-Downtime Escape Hub): https://spleyapp.github.io/rocket-exit/
+
+## Live Production Tools (Netlify Fleet)
 - VaultSentinel (DeFi Vault Exit-Liquidity & Governance Radar): https://vaultsentinel.netlify.app
 - OracleGuard (Polymarket / Limitless / Kalshi Resolution-Trap & UMA Auditor): https://oracleguard.netlify.app
 - PolyTax8949 (Polymarket Form 8949 & Dec-31 Tax-Loss Harvest Scanner): https://polytax8949.netlify.app
@@ -13,17 +17,31 @@
 - ShaderDrop (60fps Live WebGL2 Three.js / Godot 4 / Unity URP Shader Store): https://shaderdrop-studio.netlify.app
 - SynthJuice + GodotConsoleKit (Pure WebAudio DSP WAV Synth + Free Godot 4 Console Kit): https://synthjuice.netlify.app
 
-## Complete Studio Mega-Bundle ($149 One-Time — Save 75% vs $610)
-- Includes all 9 Pro Kits + Commercial Agency Rights: https://spleyapp.github.io/#mega-bundle
+## Complete Studio Mega-Bundle ($149 One-Time — Save 77% vs $658)
+- Includes all 11 Pro Kits + Commercial Agency Rights: https://spleyapp.github.io/#mega-bundle
 - Direct On-Chain USDC/SOL Checkout or 1-Click Card/Corporate Invoice Intake: https://morswitch.netlify.app/#dfy-sprint
 
-## Free Read-Only MIT MCP Servers (Claude Desktop / Cursor)
+## 7 Active Official MCP Registry Servers (Free Read-Only MIT — Claude Desktop / Cursor)
+- Official MCP Registry Index: https://registry.modelcontextprotocol.io/v0/servers?search=spleyapp
 - `npx -y github:spleyapp/vault-sentinel-mcp`
 - `npx -y github:spleyapp/oracle-guard-mcp`
 - `npx -y github:spleyapp/polytax-8949-mcp`
 - `npx -y github:spleyapp/shopcliff-mcp`
 - `npx -y github:spleyapp/stackbay-mcp`
 - `npx -y github:spleyapp/morswitch-mcp`
+- `npx -y github:spleyapp/quantum-vault-mcp`
+
+## 10 Live DEV.to Technical Deep Dives
+- QuantumVault PQC & Exposed Pubkeys: https://dev.to/spleyapp/auditing-exposed-secp256k1-bitcoinevm-public-keys-fixing-what-breaks-when-enabling-opensshgit-4pe6
+- RocketExit Dec 5/Dec 31 Migration: https://dev.to/spleyapp/rocketnew-stops-ai-builds-today-dec-5-shuts-hosting-dec-31-zero-downtime-migration-to-1die
+- ShopCliff PgBouncer vs Redis Lua: https://dev.to/spleyapp/shopify-expiring-offline-tokens-under-load-pgbouncer-pgadvisoryxactlock-vs-redis-lua-3127
+- PolyTax8949 Dec 31 Tax Harvest: https://dev.to/spleyapp/polymarket-2026-taxes-before-dec-31-reconciling-unredeemed-0-expired-shares-erc-1155-negrisk-4608
+- GameDev Pure DSP + Godot 4 + GLSL: https://dev.to/spleyapp/zero-ai-pure-dsp-webaudio-16-bit-wavs-free-godot-4-console-porting-60fps-glsl-shaders-without-342j
+- StackBay Dec 11 gpt-5/o3 & CVE-2026-21858: https://dev.to/spleyapp/6-days-to-the-dec-11-gpt-5o3-cutoff-post-cve-2026-21858-n8n-hardening-auditing-self-hosted-ai-2kdp
+- SB122Ready CA SaaS/AI Tax Split: https://dev.to/spleyapp/california-sb-122-takes-effect-jan-1-2027-splitting-taxable-saas-ai-apis-from-exempt-iaas-on-2ca4
+- VaultSentinel & OracleGuard Zero-LLM MCPs: https://dev.to/spleyapp/auditing-384b-in-live-morpho-vaults-110m-in-polymarket-clauses-with-deterministic-zero-llm-mcp-2aj3
+- MoRSwitch Lemon Squeezy Mar 31 Shutdown: https://dev.to/spleyapp/lemon-squeezy-shuts-down-march-31-2027-auditing-stripe-managed-payments-country-blocks-paypal-37d4
+- ShopCliff Dec 8 allowed_sources & 401 Storms: https://dev.to/spleyapp/shopify-dec-8-allowedsources-jan-1-2027-expiring-offline-tokens-stopping-concurrent-webhook-1o46
 
 ## Machine Discovery (PayAI x402 v2 Base Mainnet USDC)
 - Master x402 Index (11 verified endpoints): https://spleyapp.github.io/.well-known/x402

@@ -979,3 +979,52 @@ a:hover { text-decoration: underline; }
   color: var(--muted);
 }
 .mcp-dock-foot code { color: #e2e8f0; }
+
+/* Phase 8: Breaking Dec 5 Venture Badges & Card Accent */
+.v-card-breaking {
+  border-color: rgba(251, 113, 133, 0.55);
+  box-shadow: 0 12px 34px rgba(225, 29, 72, 0.14);
+}
+.v-cat-breaking {
+  background: linear-gradient(135deg, #e11d48, #f59e0b);
+  border-color: rgba(254, 205, 211, 0.65);
+  color: #ffffff;
+  font-weight: 900;
+  box-shadow: 0 4px 14px rgba(225, 29, 72, 0.45);
+}
+.v-cat-right {
+  left: auto;
+  right: 10px;
+}
+.mega-kit-pill-new {
+  border-color: rgba(251, 113, 133, 0.55);
+  background: rgba(225, 29, 72, 0.16);
+  color: #fecdd3;
+}
+.mega-kit-pill-new:hover {
+  border-color: #fb7185;
+  color: #ffffff;
+}
+.cliff-breaking-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: linear-gradient(90deg, rgba(225, 29, 72, 0.22), rgba(245, 158, 11, 0.14));
+  border: 1px solid rgba(251, 113, 133, 0.45);
+  font-size: 13px;
+  color: #ffe4e6;
+}
+.cliff-breaking-bar strong { color: #ffffff; }
+.cliff-breaking-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-weight: 800;
+  font-size: 12.5px;
+}
+.cliff-breaking-links a { color: #fde68a; }
