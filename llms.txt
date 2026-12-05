@@ -1,0 +1,23 @@
+# Spley Ventures — Unified Live Launch Hub (Dec 2026)
+
+> 9 Live Deterministic AI-Era Security, DeFi, Compliance & 60fps 3D/Audio Developer Tools + 11 PayAI Mainnet x402 Base USDC APIs + Open-Source MCP Servers & CLIs.
+
+## Live Production Tools
+- VaultSentinel (DeFi Vault Exit-Liquidity & Governance Radar): https://vaultsentinel.netlify.app
+- OracleGuard (Polymarket / Limitless / Kalshi Resolution-Trap & UMA Auditor): https://oracleguard.netlify.app
+- PolyTax8949 (Polymarket Form 8949 & Dec-31 Tax-Loss Harvest Scanner): https://polytax8949.netlify.app
+- MoRSwitch (Lemon Squeezy Mar-31-2027 Shutdown Switchboard & Migration Kit): https://morswitch.netlify.app
+- ShopCliff (Shopify Dec-8 allowed_sources & Jan-1 Expiring Token Survival Hub): https://shopcliff.netlify.app
+- SB122Ready (California SB 122 Jan-1-2027 SaaS/AI Tax Split & Stripe Kit): https://sb122ready.netlify.app
+- StackBay (Hardened n8n CVE-2026-21858 & 24/7 OpenClaw Zero-Plaintext-Key Stacks): https://stackbay.netlify.app
+- ShaderDrop (60fps Live WebGL2 Three.js / Godot 4 / Unity URP Shader Store): https://shaderdrop-studio.netlify.app
+- SynthJuice + GodotConsoleKit (Pure WebAudio DSP WAV Synth + Free Godot 4 Console Kit): https://synthjuice.netlify.app
+
+## Machine Discovery (PayAI x402 v2 Base Mainnet USDC)
+- Master x402 Index (11 verified endpoints): https://spleyapp.github.io/.well-known/x402
+- Receiving EVM Wallet (Base/Polygon/Arbitrum/ETH): 0xa32816145ddB4c141E635022fE50917f3ec4b978
+- Receiving Solana Wallet (SOL/SPL USDC): 7dhXhA8b3CPP8oZDK8kF74jPWmHnwK8ykDUNyFZecce4
+
+## Contact, Sponsorships & 24h DFY Sprints
+- Direct Founder Email: or@spley.app
+- GitHub Organization: https://github.com/spleyapp

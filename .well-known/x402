@@ -1,0 +1,24 @@
+{
+  "x402Version": 2,
+  "provider": "Spley Ventures",
+  "hubUrl": "https://spleyapp.github.io",
+  "contact": "or@spley.app",
+  "facilitator": "https://facilitator.payai.network",
+  "network": "eip155:8453",
+  "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "payTo": "0xa32816145ddB4c141E635022fE50917f3ec4b978",
+  "solanaPayTo": "7dhXhA8b3CPP8oZDK8kF74jPWmHnwK8ykDUNyFZecce4",
+  "endpoints": [
+    { "venture": "VaultSentinel", "url": "https://vaultsentinel.netlify.app/api/x402/vault-score", "method": "GET", "priceUsd": 0.02, "amount": "20000", "description": "DeFi curated vault exit-liquidity, depeg stress & EIP-1967 curator audit (Morpho/Kamino)." },
+    { "venture": "VaultSentinel", "url": "https://vaultsentinel.netlify.app/api/x402/wallet-xray", "method": "GET", "priceUsd": 0.05, "amount": "50000", "description": "100% read-only multi-chain Morpho/Kamino wallet trap exposure X-Ray." },
+    { "venture": "OracleGuard", "url": "https://oracleguard.netlify.app/api/x402/market-risk", "method": "GET", "priceUsd": 0.03, "amount": "30000", "description": "Polymarket/Limitless/Kalshi resolution-clause ambiguity & UMA dispute risk audit." },
+    { "venture": "OracleGuard", "url": "https://oracleguard.netlify.app/api/x402/wallet-hazard", "method": "GET", "priceUsd": 0.05, "amount": "50000", "description": "100% read-only Polygon Polymarket portfolio resolution-hazard scan." },
+    { "venture": "PolyTax8949", "url": "https://polytax8949.netlify.app/api/x402/tax-audit", "method": "GET", "priceUsd": 0.05, "amount": "50000", "description": "Read-only Polymarket 2026 Form 8949, dangling $0 expired shares & Dec-31 tax-loss harvest audit." },
+    { "venture": "MoRSwitch", "url": "https://morswitch.netlify.app/api/x402/mor-quote", "method": "GET", "priceUsd": 0.01, "amount": "10000", "description": "Lemon Squeezy Mar-2027 shutdown 197-country Stripe eligibility & MoR net-fee switchboard." },
+    { "venture": "ShopCliff", "url": "https://shopcliff.netlify.app/api/x402/audit-toml", "method": "POST", "priceUsd": 0.02, "amount": "20000", "description": "Shopify Dec-8 allowed_sources & Jan-1 expiring offline token static app auditor." },
+    { "venture": "SB122Ready", "url": "https://sb122ready.netlify.app/api/x402/sb122-check", "method": "POST", "priceUsd": 0.02, "amount": "20000", "description": "California SB 122 (Jan 1, 2027) $500k nexus & SaaS/AI vs Exempt IaaS SKU tax split estimator." },
+    { "venture": "StackBay", "url": "https://stackbay.netlify.app/api/x402/scan-workflow", "method": "POST", "priceUsd": 0.02, "amount": "20000", "description": "n8n workflow.json CVE-2026-21858, secret-leak, Dec-11 gpt-5/o3 & Denial-of-Wallet scanner." },
+    { "venture": "ShaderDrop", "url": "https://shaderdrop-studio.netlify.app/api/x402/shader-pack", "method": "GET", "priceUsd": 2.00, "amount": "2000000", "description": "Verified-compiling 60fps Three.js/R3F/Godot 4/Unity URP/Shopify Liquid shader source pack." },
+    { "venture": "SynthJuice", "url": "https://synthjuice.netlify.app/api/x402/sfx-recipe", "method": "GET", "priceUsd": 0.05, "amount": "50000", "description": "Deterministic zero-AI-tag WebAudio procedural game SFX DSP parameter recipes." }
+  ]
+}

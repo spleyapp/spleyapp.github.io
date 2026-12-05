@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://spleyapp.github.io/sitemap.xml
