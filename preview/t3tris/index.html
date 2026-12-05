@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>T3tris Finance — Institutional Async ERC-4626 Vault Infrastructure</title>
+  <meta name="description" content="Deploy, curate, and operate zero-fee asynchronous ERC-4626 vaults across Arbitrum and EVM chains. Backed by Bpifrance and Arbitrum." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F5F4F0'/%3E%3Crect x='6' y='7' width='20' height='5' fill='%23101214'/%3E%3Crect x='13.5' y='12' width='5' height='13' fill='%231D4ED8'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="T3tris Finance">
+        <svg class="brand-glyph" width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+          <rect x="1" y="2" width="16" height="4" fill="#101214" />
+          <rect x="7" y="6" width="4" height="10" fill="#1D4ED8" />
+        </svg>
+        <span class="brand-name">T3tris</span>
+        <span class="brand-sub">FINANCE, BLOCK BY BLOCK</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#architecture">Architecture</a>
+        <a href="#security">Security</a>
+        <a href="#access">Curators</a>
+        <a href="https://docs.t3tris.finance" target="_blank" rel="noopener noreferrer">Docs</a>
+        <a class="btn-header" href="https://earn.t3tris.finance/vaults" target="_blank" rel="noopener noreferrer">Launch App →</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: INSTITUTIONAL EDITORIAL + QUANTITATIVE STRATEGY SIMULATOR -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>ASYNC ERC-4626 INFRASTRUCTURE · ARBITRUM &amp; EVM</span>
+          </div>
+          <h1>Institutional vaults,<br />composed <em>block by block</em>.</h1>
+          <p class="hero-lead">
+            Deploy, curate, and operate zero-fee asynchronous ERC-4626 vaults with deterministic role isolation,
+            formally verified high-watermark accounting, and verifiable multi-chain settlement.
+          </p>
+
+          <div class="telemetry-strip" aria-label="Live protocol telemetry">
+            <div class="telemetry-cell">
+              <div class="t-label">Live Protocol TVL</div>
+              <div class="t-value" id="tvl-total">$11,295,191</div>
+              <div class="t-meta" id="tvl-source">DeFiLlama · Syncing</div>
+            </div>
+            <div class="telemetry-cell">
+              <div class="t-label">Core Protocol Fee</div>
+              <div class="t-value">0.00%</div>
+              <div class="t-meta">Permissionless Infra</div>
+            </div>
+            <div class="telemetry-cell">
+              <div class="t-label">Active Networks</div>
+              <div class="t-value" id="tvl-arb-share">95.2% Arb</div>
+              <div class="t-meta" id="tvl-breakdown">Arbitrum · Robinhood</div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="https://earn.t3tris.finance/vaults" target="_blank" rel="noopener noreferrer">Explore Live Vaults →</a>
+            <a class="btn-outline" href="https://curate.t3tris.finance/create" target="_blank" rel="noopener noreferrer">Create a Vault</a>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE ARBITRUM STRATEGY SIMULATOR -->
+        <aside class="sim-panel" id="simulator" aria-label="Arbitrum structured yield strategy simulator">
+          <div class="sim-header">
+            <div>
+              <div class="sim-kicker">ARBITRUM STRATEGY SIMULATOR</div>
+              <div class="sim-title">Zero-Fee Async Vault Projection</div>
+            </div>
+            <span class="sim-chip" id="sim-apy-badge">11.40% NET APY</span>
+          </div>
+
+          <div class="strategy-tabs" role="tablist" aria-label="Vault strategy profile">
+            <button type="button" class="strat-tab active" data-strategy="deltaNeutral" role="tab" aria-selected="true">
+              Delta-Neutral Carry
+            </button>
+            <button type="button" class="strat-tab" data-strategy="structuredRwa" role="tab" aria-selected="false">
+              Structured RWA
+            </button>
+            <button type="button" class="strat-tab" data-strategy="conservative" role="tab" aria-selected="false">
+              Conservative Core
+            </button>
+          </div>
+
+          <div class="sim-controls">
+            <div class="control-group">
+              <div class="control-head">
+                <label for="capital-slider">Capital Allocation (USDC)</label>
+                <span class="control-readout" id="capital-readout">$250,000</span>
+              </div>
+              <input id="capital-slider" class="range-input" type="range" min="25000" max="2500000" step="25000" value="250000" />
+            </div>
+            <div class="control-group">
+              <div class="control-head">
+                <label for="horizon-slider">Compounding Horizon</label>
+                <span class="control-readout" id="horizon-readout">12 months</span>
+              </div>
+              <input id="horizon-slider" class="range-input" type="range" min="3" max="24" step="1" value="12" />
+            </div>
+          </div>
+
+          <div class="sim-kpis">
+            <div class="kpi-cell">
+              <div class="kpi-label">Projected Value</div>
+              <div class="kpi-value accent" id="kpi-final">$278,500</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">Vs. Aave V3 (3.9%)</div>
+              <div class="kpi-value" id="kpi-alpha">+$18,750</div>
+            </div>
+            <div class="kpi-cell">
+              <div class="kpi-label">T3tris Core Fee</div>
+              <div class="kpi-value" id="kpi-fee">$0 (0 bps)</div>
+            </div>
+          </div>
+
+          <div class="chart-wrap">
+            <svg id="yield-chart" viewBox="0 0 520 198" width="100%" height="198" role="img" aria-label="Projected vault value versus Aave V3 baseline and idle USDC"></svg>
+          </div>
+
+          <div class="chart-legend">
+            <span><i class="leg-line solid"></i>T3tris Async Vault</span>
+            <span><i class="leg-line dashed"></i>Aave V3 Baseline (3.9%)</span>
+            <span><i class="leg-line dotted"></i>Idle USDC</span>
+          </div>
+          <p class="sim-footnote" id="sim-strategy-note">
+            Delta-neutral funding &amp; basis carry on Arbitrum with async epoch settlement. Illustrative simulation only; rates vary with market conditions.
+          </p>
+        </aside>
+      </div>
+    </section>
+
+    <!-- INSTITUTIONAL BACKERS STRIP -->
+    <section class="backers-band" aria-label="Institutional funders and ecosystem support">
+      <div class="container backers-inner">
+        <span class="backers-label">BACKED &amp; SUPPORTED BY</span>
+        <div class="backers-list">
+          <a href="https://www.bpifrance.fr" target="_blank" rel="noopener noreferrer">Bpifrance</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="https://arbitrum.io" target="_blank" rel="noopener noreferrer">Arbitrum</a>
+          <span class="sep" aria-hidden="true">/</span>
+          <a href="https://inkonchain.com" target="_blank" rel="noopener noreferrer">Ink</a>
+        </div>
+        <a class="backers-link" href="https://defillama.com/protocol/t3tris-finance" target="_blank" rel="noopener noreferrer">Verify TVL on DeFiLlama →</a>
+      </div>
+    </section>
+
+    <!-- 01 / ARCHITECTURE -->
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">01 / ARCHITECTURE</span>
+          <h2>Modular vault infrastructure engineered for institutional capital.</h2>
+        </div>
+
+        <div class="arch-grid">
+          <article class="arch-card">
+            <div class="arch-num">01</div>
+            <h3>Asynchronous ERC-4626 Settlement</h3>
+            <p>
+              Decouples deposit and redemption epochs from instantaneous AMM liquidity, enabling curators to execute
+              delta-neutral basis, structured credit, and cross-venue Arbitrum strategies without slippage leakage or
+              front-runnable share pricing.
+            </p>
+            <div class="arch-spec">STANDARD · ASYNC ERC-4626 / EPOCH SETTLEMENT</div>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-num">02</div>
+            <h3>Deterministic Role Separation</h3>
+            <p>
+              Smart-contract permission boundaries isolate Owner, Curator, Allocator, and Valuation roles. Strategy
+              managers rebalance whitelisted adapters cleanly on-chain while depositor principal remains non-custodial.
+            </p>
+            <div class="arch-spec">GOVERNANCE · NON-CUSTODIAL ADAPTER GUARDRAILS</div>
+          </article>
+
+          <article class="arch-card">
+            <div class="arch-num">03</div>
+            <h3>Zero-Fee Core &amp; Verified HWM Math</h3>
+            <p>
+              T3tris charges zero protocol fee at the infrastructure layer and implements Verity-researched
+              high-watermark performance fee accounting so curators only earn on genuine net new highs above benchmark.
+            </p>
+            <div class="arch-spec">ECONOMICS · 0% CORE FEE · HWM PERFORMANCE MATH</div>
+          </article>
+        </div>
+
+        <!-- LIVE MULTI-CHAIN DEPLOYMENT BREAKDOWN -->
+        <div class="chain-ledger">
+          <div class="chain-ledger-head">
+            <span>ON-CHAIN TVL ALLOCATION (LIVE DEFILLAMA FEED)</span>
+            <span id="chain-sync-time">Verified via api.llama.fi</span>
+          </div>
+          <div class="chain-rows" id="chain-rows">
+            <div class="chain-row">
+              <div class="chain-name"><strong>Arbitrum One</strong><span>Primary Institutional Liquidity</span></div>
+              <div class="chain-bar-track"><div class="chain-bar-fill" id="bar-arb" style="width:95.2%"></div></div>
+              <div class="chain-amt" id="amt-arb">$10,747,568</div>
+            </div>
+            <div class="chain-row">
+              <div class="chain-name"><strong>Robinhood Chain</strong><span>Multi-Chain EVM Deployment</span></div>
+              <div class="chain-bar-track"><div class="chain-bar-fill secondary" id="bar-rh" style="width:4.8%"></div></div>
+              <div class="chain-amt" id="amt-rh">$547,623</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / SECURITY & AUDIT LEDGER -->
+    <section class="section section-border" id="security">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">02 / SECURITY &amp; AUDITS</span>
+          <h2>Audited by independent specialists and verified continuously.</h2>
+        </div>
+
+        <div class="audit-table" role="table" aria-label="Security audits and formal research">
+          <div class="audit-row audit-head" role="row">
+            <span>REF</span>
+            <span>FIRM / RESEARCHER</span>
+            <span>SCOPE &amp; VERIFICATION</span>
+            <span>ARTIFACT</span>
+          </div>
+
+          <a class="audit-row" href="https://drive.google.com/drive/folders/1OWRDFctHv5ZrW_XplmPa9F5pFuexUrfN?usp=drive_link" target="_blank" rel="noopener noreferrer" role="row">
+            <span class="audit-id">A-01</span>
+            <span class="audit-firm">Cyfrin</span>
+            <span class="audit-scope">Comprehensive human smart-contract audit of T3tris core vault architecture &amp; accounting invariants.</span>
+            <span class="audit-cta">Audit Folder →</span>
+          </a>
+
+          <a class="audit-row" href="https://lfglabs.dev/research/t3tris-hwm-performance-fee" target="_blank" rel="noopener noreferrer" role="row">
+            <span class="audit-id">A-02</span>
+            <span class="audit-firm">Verity (LFG Labs)</span>
+            <span class="audit-scope">Formal mathematical review of T3tris High-Watermark (HWM) performance fee precision and edge cases.</span>
+            <span class="audit-cta">Read Paper →</span>
+          </a>
+
+          <a class="audit-row" href="https://github.com/gp-ngmi" target="_blank" rel="noopener noreferrer" role="row">
+            <span class="audit-id">A-03</span>
+            <span class="audit-firm">Independent Review (gp-ngmi)</span>
+            <span class="audit-scope">Independent human security review covering async vault settlement paths and role permissions.</span>
+            <span class="audit-cta">Researcher →</span>
+          </a>
+
+          <a class="audit-row" href="https://github.com/t3tris-finance" target="_blank" rel="noopener noreferrer" role="row">
+            <span class="audit-id">A-04</span>
+            <span class="audit-firm">Multi-Engine Security Coverage</span>
+            <span class="audit-scope">Continuous automated &amp; AI verification across ChainSecurity, Nethermind, Pashov, Olympix, Zenith, Guardian, TestMachine, Cyberscope &amp; ZeroCool.</span>
+            <span class="audit-cta">GitHub Org →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / ACCESS -->
+    <section class="section section-border" id="access">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-index">03 / ACCESS</span>
+          <h2>Built for allocators and vault curators.</h2>
+        </div>
+
+        <div class="access-grid">
+          <div class="access-card">
+            <div class="access-kicker">FOR CAPITAL ALLOCATORS</div>
+            <h3>Deposit into audited async vaults</h3>
+            <p>
+              Inspect real-time Arbitrum and multi-chain vault positions, fee parameters, and settlement windows with
+              full on-chain transparency.
+            </p>
+            <a class="btn-primary" href="https://earn.t3tris.finance/vaults" target="_blank" rel="noopener noreferrer">Open Earn Vaults →</a>
+          </div>
+
+          <div class="access-card">
+            <div class="access-kicker">FOR ASSET MANAGERS &amp; CURATORS</div>
+            <h3>Deploy a zero-fee vault in minutes</h3>
+            <p>
+              Configure custom whitelisted adapters, async redemption cadence, and Verity-verified high-watermark fees
+              with zero protocol extraction.
+            </p>
+            <div class="access-links">
+              <a class="btn-outline" href="https://curate.t3tris.finance/create" target="_blank" rel="noopener noreferrer">Launch Curator Studio →</a>
+              <a class="text-link" href="https://docs.t3tris.finance" target="_blank" rel="noopener noreferrer">Read Documentation →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">T3tris Finance</div>
+        <div class="footer-links">
+          <a href="https://earn.t3tris.finance/vaults" target="_blank" rel="noopener noreferrer">Earn</a>
+          <a href="https://curate.t3tris.finance/create" target="_blank" rel="noopener noreferrer">Curate</a>
+          <a href="https://docs.t3tris.finance" target="_blank" rel="noopener noreferrer">Docs</a>
+          <a href="https://github.com/t3tris-finance" target="_blank" rel="noopener noreferrer">GitHub</a>
+          <a href="https://defillama.com/protocol/t3tris-finance" target="_blank" rel="noopener noreferrer">DeFiLlama</a>
+          <a href="https://x.com/0xT3tris" target="_blank" rel="noopener noreferrer">X</a>
+          <a href="https://www.linkedin.com/company/t3tris-labs" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </div>
+      </div>
+      <div class="colophon">
+        Institutional editorial spec concept prepared for Matthieu &amp; T3tris Finance by
+        <a href="https://spleyapp.github.io/" target="_blank" rel="noopener noreferrer">Spley</a>
+        — clean Next.js / static source ready for immediate transfer (<a href="https://spleyapp.github.io/" target="_blank" rel="noopener noreferrer">spleyapp.github.io</a>).
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
