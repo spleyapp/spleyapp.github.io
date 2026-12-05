@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>RocketExit — Rocket.new Dec 5–31 Shutdown Auditor &amp; Zero-Downtime Migration Kit</title>
+    <meta
+      name="description"
+      content="Rocket.new stops AI builds Dec 5, 2026 and deletes all hosted apps & custom domains Dec 31. Audit your exported app 100% locally in-browser and generate a zero-downtime migration kit for Cloudflare Pages, Vercel, Netlify, or Railway."
+    />
+    <meta property="og:title" content="RocketExit — Rocket.new Dec 31 Shutdown Migration Auditor" />
+    <meta
+      property="og:description"
+      content="100% browser-side Rocket.new export auditor: catch hardcoded rocket.new URLs, leaked VITE_ keys, missing SPA rewrites, and Supabase/Firebase auth lock-in before Dec 31."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://spleyapp.github.io/rocket-exit/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Urgent Dec 5 / Dec 31 Shutdown Banner -->
+    <div class="alert-banner" role="banner">
+      <div class="container alert-inner">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        <strong>ROCKET.NEW FINAL AI BUILD CUTOFF: TODAY (DEC 5, 2026)</strong>
+        <span class="sep">&bull;</span>
+        <span>ALL HOSTED APPS &amp; CUSTOM DOMAINS GO OFFLINE DEC 31:</span>
+        <span id="countdown-pill" class="countdown-pill mono">26d 00h 00m 00s</span>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand">
+          <span class="brand-mark" aria-hidden="true">&#x1F680;</span>
+          <div>
+            <div class="brand-name">RocketExit <span class="tag-pill">DEC 31 RESCUE</span></div>
+            <div class="brand-sub">100% Client-Side Rocket.new (DhiWise) Migration Auditor</div>
+          </div>
+        </a>
+        <nav class="nav-links" aria-label="Navigation">
+          <a href="#auditor">Free Auditor</a>
+          <a href="#hosts">Host Matrix</a>
+          <a href="#kit">$19 Escape Kit</a>
+          <a href="#dfy">$299 24h Rescue</a>
+          <a href="https://spleyapp.github.io/">All Spley Tools</a>
+        </nav>
+        <div class="header-right">
+          <span class="privacy-pill">100% Local Browser Scan</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- Hero -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">ZERO SERVER UPLOADS &bull; ZERO WALLET-CONNECT TO SCAN</div>
+            <h1>Rescue Your <span class="accent">Rocket.new App</span> Before Dec 31 Kills Your Domain.</h1>
+            <p class="lead">
+              Rocket.new (formerly DhiWise) stops AI builds <strong>today, December 5, 2026</strong>,
+              and permanently shuts down all hosted sites &amp; custom domains on
+              <strong>December 31</strong>. Drop or paste your exported <code>package.json</code> &amp;
+              <code>.env</code> below to catch every hardcoded <code>*.rocket.new</code> URL, leaked
+              <code>VITE_</code> secret, missing SPA rewrite, and Auth callback trap—100% inside your
+              browser.
+            </p>
+            <div class="hero-actions">
+              <a href="#auditor" class="btn btn-amber">Audit My Rocket.new Export Free</a>
+              <button type="button" id="hero-demo-btn" class="btn btn-ghost">
+                Load Realistic Rocket.new Demo
+              </button>
+              <a href="#kit" class="btn btn-cyan">Get $19 Escape Kit ZIP</a>
+            </div>
+          </div>
+
+          <aside class="timeline-card" aria-label="Rocket.new shutdown timeline">
+            <div class="timeline-head">VERIFIED ROCKET.NEW SHUTDOWN TIMELINE</div>
+            <div class="tl-step tl-now">
+              <div class="tl-date mono">DEC 5, 2026</div>
+              <div>
+                <strong>TODAY — Final AI Build Cutoff</strong>
+                <div class="muted small">Last day to run AI edits/builds with remaining credits.</div>
+              </div>
+            </div>
+            <div class="tl-step tl-warn">
+              <div class="tl-date mono">DEC 6 – 30</div>
+              <div>
+                <strong>26-Day Export-Only Window</strong>
+                <div class="muted small">Export ZIP / GitHub sync only. Move DNS, Auth &amp; Webhooks now.</div>
+              </div>
+            </div>
+            <div class="tl-step tl-dead">
+              <div class="tl-date mono">DEC 31, 2026</div>
+              <div>
+                <strong>Hard Hosting &amp; Domain Deletion</strong>
+                <div class="muted small">All <code>*.rocket.new</code> previews &amp; custom domains go offline.</div>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- Free Client-Side Export Auditor -->
+      <section class="section" id="auditor">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow">100% BROWSER-SIDE PRIVACY — NOTHING UPLOADED</div>
+              <h2>Rocket.new Export Lock-In &amp; Breakage Auditor</h2>
+              <p class="muted">
+                Drop files from your exported Rocket.new folder (<code>package.json</code>,
+                <code>.env</code>, <code>index.html</code>) or paste snippets below. Everything parses
+                strictly in local JavaScript memory.
+              </p>
+            </div>
+            <div class="demo-row">
+              <button type="button" class="btn btn-ghost btn-sm" id="load-demo-vite">
+                Demo: Vite + Supabase SaaS
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" id="load-demo-next">
+                Demo: Next.js + Firebase
+              </button>
+            </div>
+          </div>
+
+          <div class="auditor-box">
+            <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop exported Rocket.new files">
+              <strong>Drag &amp; drop exported files here</strong> (<code>package.json</code>,
+              <code>.env</code>, <code>index.html</code>, <code>vercel.json</code>) or
+              <label class="file-browse">
+                browse files
+                <input id="file-picker" type="file" multiple hidden />
+              </label>
+              <div id="dropped-files-status" class="small muted" style="margin-top:4px;">
+                Zero network upload — files are read locally via Browser FileReader API.
+              </div>
+            </div>
+
+            <form id="audit-form" class="audit-form">
+              <div class="grid-2">
+                <div>
+                  <label class="field-label" for="input-pkg">1. Paste <code>package.json</code></label>
+                  <textarea
+                    id="input-pkg"
+                    rows="9"
+                    class="code-input mono"
+                    placeholder='{"name": "my-rocket-app", "scripts": {"build": "vite build"}, "dependencies": {"react": "^18.3.1"}}'
+                  ></textarea>
+                </div>
+                <div>
+                  <label class="field-label" for="input-env">
+                    2. Paste <code>.env</code>, <code>index.html</code>, or Auth/Supabase Config
+                  </label>
+                  <textarea
+                    id="input-env"
+                    rows="9"
+                    class="code-input mono"
+                    placeholder="VITE_APP_URL=https://my-app.builtwithrocket.new&#10;VITE_SUPABASE_URL=https://..."
+                  ></textarea>
+                </div>
+              </div>
+
+              <div class="audit-footer-row">
+                <div class="domain-field">
+                  <label class="field-label" for="input-domain">Target Custom Domain (optional)</label>
+                  <input
+                    id="input-domain"
+                    type="text"
+                    class="text-input mono"
+                    placeholder="app.yourdomain.com"
+                  />
+                </div>
+                <label class="check-label">
+                  <input id="input-has-routing" type="checkbox" />
+                  My repo already includes <code>vercel.json</code>, <code>netlify.toml</code>, or
+                  <code>_redirects</code>
+                </label>
+                <button type="submit" class="btn btn-amber">Run Zero-Upload Audit</button>
+              </div>
+            </form>
+
+            <!-- Live Audit Results -->
+            <div id="audit-results" class="results-wrap hidden"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Hosting & AI-Continuation Matrix -->
+      <section class="section section-alt" id="hosts">
+        <div class="container">
+          <div class="eyebrow">BEST ROCKET.NEW REPLACEMENT STACKS (DEC 2026)</div>
+          <h2>Where Should You Move Your Exported App?</h2>
+          <p class="muted" style="margin-bottom:18px;">
+            Pick based on whether you have a Vite SPA, Next.js SSR backend, or want to keep editing
+            visually with AI after Rocket stops builds today.
+          </p>
+          <div id="host-matrix" class="host-grid"></div>
+        </div>
+      </section>
+
+      <!-- $19 Zero-Downtime Escape Kit + Zero-Server On-Chain Verification -->
+      <section class="section" id="kit">
+        <div class="container">
+          <div class="eyebrow">INSTANT CLIENT-SIDE PKZIP DELIVERY &bull; NO ACCOUNT REQUIRED</div>
+          <h2>$19 Rocket.new Zero-Downtime Escape Kit ZIP</h2>
+          <p class="muted" style="margin-bottom:20px;max-width:740px;">
+            Stop spending a weekend debugging broken SPA 404s, dead <code>static.rocket.new</code>
+            scripts, and broken Supabase/OAuth logins. Unlock a personalized, tested 13-file escape
+            kit generated directly from your app's audit right inside your browser.
+          </p>
+
+          <div class="kit-grid">
+            <div class="card">
+              <div class="badge-amber">13 TAILORED FILES &bull; COMMERCIAL LICENSE</div>
+              <h3>What's Inside Your Generated Escape Kit ZIP</h3>
+              <ul class="file-tree mono">
+                <li>README-ZERO-DOWNTIME-RUNBOOK.md <span>(6-step Dec 31 cutover order)</span></li>
+                <li>scripts/strip-rocket-lockin.mjs <span>(auto-strips @dhiwise &amp; rocket-web.js)</span></li>
+                <li>wrangler.toml + public/_redirects <span>(Cloudflare Pages $0/mo unlimited)</span></li>
+                <li>vercel.json <span>(SPA rewrites + immutable cache + headers)</span></li>
+                <li>netlify.toml <span>(drop-in SPA fallback + security headers)</span></li>
+                <li>Dockerfile + nginx.conf + railway.json <span>(Railway/VPS container + /healthz)</span></li>
+                <li>SUPABASE-FIREBASE-AUTH-CHECKLIST.md <span>(OAuth &amp; Stripe webhook cutover)</span></li>
+                <li>DNS-CUTOVER-CHECKLIST.md <span>(60s TTL zero-downtime swap + rollback)</span></li>
+                <li>ENV-TEMPLATE.env.example <span>(safe public vs server-only env split)</span></li>
+                <li>AUDIT-REPORT.json <span>(your app's exact lock-in audit)</span></li>
+              </ul>
+              <div class="free-preview-box">
+                <div class="small muted" style="margin-bottom:6px;">
+                  <strong>Free Sample Preview</strong> (generated <code>vercel.json</code> for your scanned app):
+                </div>
+                <pre id="free-config-preview" class="code-pre mono"></pre>
+              </div>
+            </div>
+
+            <div class="card checkout-card">
+              <div class="badge-emerald">ZERO-SERVER ON-CHAIN VERIFICATION &bull; $19</div>
+              <h3>Instant Unlock — $19 USDC or SOL</h3>
+              <p class="small muted">
+                Zero wallet-connect popup needed. Send <strong>$19.00 USDC</strong> (Base, Polygon,
+                or Arbitrum) or equivalent <strong>SOL / SPL USDC</strong>, paste your tx hash, and
+                your browser verifies the receipt live via PublicNode/Solana RPC and downloads your
+                customized ZIP immediately.
+              </p>
+
+              <div class="rail-tabs" role="tablist">
+                <button type="button" class="rail-tab active" data-chain="base">Base USDC</button>
+                <button type="button" class="rail-tab" data-chain="polygon">Polygon USDC</button>
+                <button type="button" class="rail-tab" data-chain="arbitrum">Arbitrum USDC</button>
+                <button type="button" class="rail-tab" data-chain="solana">Solana SOL/USDC</button>
+              </div>
+
+              <div id="rail-instructions" class="rail-box"></div>
+
+              <form id="verify-tx-form" class="verify-form">
+                <label class="field-label" for="tx-hash-input">
+                  Paste confirmed transaction hash / Solana signature
+                </label>
+                <div class="inline-row">
+                  <input
+                    id="tx-hash-input"
+                    type="text"
+                    class="text-input mono"
+                    placeholder="0x..."
+                    required
+                  />
+                  <button type="submit" id="verify-tx-btn" class="btn btn-amber">
+                    Verify &amp; Download ZIP
+                  </button>
+                </div>
+              </form>
+              <div id="verify-feedback"></div>
+
+              <div class="alt-checkout">
+                <div class="small muted" style="margin-bottom:8px;">
+                  Prefer Credit Card / Corporate Invoice?
+                </div>
+                <div class="inline-row">
+                  <a
+                    href="https://morswitch.netlify.app/#dfy-sprint"
+                    target="_blank"
+                    rel="noopener"
+                    class="btn btn-ghost btn-sm"
+                  >
+                    Card / Invoice Fast-Track &rarr;
+                  </a>
+                  <a
+                    href="mailto:or@spley.app?subject=RocketExit%20%2419%20Escape%20Kit%20Invoice"
+                    class="btn btn-ghost btn-sm"
+                  >
+                    Email or@spley.app
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- $299 24h Emergency Done-For-You App Rescue -->
+      <section class="section section-alt" id="dfy">
+        <div class="container">
+          <div class="card dfy-card">
+            <div>
+              <div class="badge-red">LIMITED DEC 5–31 SLOTS &bull; 24-HOUR TURNAROUND</div>
+              <h2>$299 Done-For-You 24h Rocket.new Emergency App Rescue</h2>
+              <p class="muted">
+                Have a live paying customer app hosted on Rocket.new and zero time to wrestle with
+                broken OAuth callbacks, exposed Supabase keys, or DNS propagation before Dec 31?
+                We strip all Rocket/DhiWise lock-in, redeploy cleanly onto your own Cloudflare Pages,
+                Vercel, or Railway account, verify every route &amp; login flow, and hand over a clean
+                GitHub repository within 24 hours.
+              </p>
+              <ul class="muted small" style="margin:10px 0 0;padding-left:18px;">
+                <li>Full code cleanup + secret rotation checklist + SPA/SSR routing setup</li>
+                <li>Supabase / Firebase Auth &amp; Stripe webhook zero-downtime migration</li>
+                <li>Live custom domain DNS cutover + HTTPS verification + 7-day support</li>
+              </ul>
+            </div>
+            <div class="dfy-actions">
+              <a
+                href="https://morswitch.netlify.app/#dfy-sprint"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-amber btn-full"
+              >
+                Book $299 24h Rescue Sprint (Intake Form) &rarr;
+              </a>
+              <a
+                href="mailto:or@spley.app?subject=RocketExit%20%24299%20Emergency%2024h%20Rescue&body=App%20URL%3A%20%0AStack%20(Vite%2FNext%2FSupabase%2FFirebase)%3A%20%0ATarget%20Host%20(Cloudflare%2FVercel%2FRailway)%3A%20"
+                class="btn btn-ghost btn-full"
+              >
+                Direct Email: or@spley.app
+              </a>
+              <div class="small muted" style="text-align:center;">
+                Also migrating off Lemon Squeezy or fixing Shopify Dec 8?
+                <a href="https://spleyapp.github.io/">See all 11 Spley Ventures tools &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>
+          <strong>RocketExit</strong> by <a href="https://spleyapp.github.io/">Spley Ventures</a> &mdash;
+          100% Client-Side Rocket.new Dec 31 Migration Auditor.
+          <div class="small muted">
+            Independent migration toolkit; not affiliated with Rocket.new or DhiWise. Zero files or
+            API keys ever leave your browser.
+          </div>
+        </div>
+        <div class="footer-links">
+          <a href="https://spleyapp.github.io/">Spley Studio Hub</a>
+          <a href="https://spleyapp.github.io/quantum-vault/">QuantumVault</a>
+          <a href="https://morswitch.netlify.app/">MoRSwitch</a>
+          <a href="https://shopcliff.netlify.app/">ShopCliff</a>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
