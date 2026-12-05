@@ -44,6 +44,25 @@ document.querySelectorAll("[data-copy]").forEach((btn) => {
   });
 });
 
+document.querySelectorAll("[data-copy-target]").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const targetId = btn.getAttribute("data-copy-target");
+    const targetEl = targetId ? document.getElementById(targetId) : null;
+    const val = targetEl?.textContent?.trim();
+    if (!val) return;
+    try {
+      await navigator.clipboard.writeText(val);
+      const prev = btn.textContent;
+      btn.textContent = "Copied JSON!";
+      setTimeout(() => {
+        btn.textContent = prev;
+      }, 1600);
+    } catch {
+      window.prompt("Copy JSON to clipboard:", val);
+    }
+  });
+});
+
 
 // Cycle 2 CRO: Live urgent deadline countdowns + anchor-jump filter reset
 (function initUrgentCountdowns() {

@@ -13,6 +13,18 @@
 - ShaderDrop (60fps Live WebGL2 Three.js / Godot 4 / Unity URP Shader Store): https://shaderdrop-studio.netlify.app
 - SynthJuice + GodotConsoleKit (Pure WebAudio DSP WAV Synth + Free Godot 4 Console Kit): https://synthjuice.netlify.app
 
+## Complete Studio Mega-Bundle ($149 One-Time — Save 75% vs $610)
+- Includes all 9 Pro Kits + Commercial Agency Rights: https://spleyapp.github.io/#mega-bundle
+- Direct On-Chain USDC/SOL Checkout or 1-Click Card/Corporate Invoice Intake: https://morswitch.netlify.app/#dfy-sprint
+
+## Free Read-Only MIT MCP Servers (Claude Desktop / Cursor)
+- `npx -y github:spleyapp/vault-sentinel-mcp`
+- `npx -y github:spleyapp/oracle-guard-mcp`
+- `npx -y github:spleyapp/polytax-8949-mcp`
+- `npx -y github:spleyapp/shopcliff-mcp`
+- `npx -y github:spleyapp/stackbay-mcp`
+- `npx -y github:spleyapp/morswitch-mcp`
+
 ## Machine Discovery (PayAI x402 v2 Base Mainnet USDC)
 - Master x402 Index (11 verified endpoints): https://spleyapp.github.io/.well-known/x402
 - Receiving EVM Wallet (Base/Polygon/Arbitrum/ETH): 0xa32816145ddB4c141E635022fE50917f3ec4b978
