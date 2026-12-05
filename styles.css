@@ -692,3 +692,7 @@ a:hover { text-decoration: underline; }
 .v-card:target {
   box-shadow: 0 0 0 2px var(--cyan), 0 18px 42px rgba(56, 189, 248, 0.25);
 }
+
+.devto-chip-wide {
+  grid-column: 1 / -1;
+}
