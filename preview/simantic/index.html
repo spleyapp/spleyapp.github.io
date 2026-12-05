@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simantic — Real Firmware. Simulated Hardware.</title>
+  <meta name="description" content="Pyrite is Simantic's hardware-accurate firmware emulator. Run, test, and debug STM32 and ARM Cortex-M firmware on your workstation or CI runner without physical lab boards." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23F4F4F1'/%3E%3Crect x='1' y='1' width='30' height='30' fill='none' stroke='%230E0F10' stroke-width='1.5'/%3E%3Cpath d='M6 20h5l3-10 4 12 3-6h5' fill='none' stroke='%230E0F10' stroke-width='2' stroke-linecap='square' stroke-linejoin='miter'/%3E%3Ccircle cx='25' cy='16' r='2.2' fill='%23D94826'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Simantic home">
+        <svg class="brand-mark" width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
+          <rect x="1" y="1" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" />
+          <path d="M4 15h3.8l2.4-7.5 3.2 9.5 2.4-4.5H20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" />
+          <circle cx="19.5" cy="12.5" r="1.8" fill="#D94826" />
+        </svg>
+        <span class="brand-wordmark">simantic</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#capabilities">Pyrite</a>
+        <a href="#simantic-bot">Simantic Bot</a>
+        <a href="#pricing">Pricing</a>
+        <a href="https://simantic.com/docs" target="_blank" rel="noopener noreferrer">Docs</a>
+        <a class="nav-action" href="https://simantic.com/docs#installation" target="_blank" rel="noopener noreferrer">Install Pyrite</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero + Live 60fps Multi-Channel HIL Oscilloscope -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="probe-dot" aria-hidden="true"></span>
+            <span>PYRITE EMULATOR &middot; SILICON-LEVEL HIL</span>
+          </div>
+
+          <h1>Real firmware.<br />Simulated hardware.</h1>
+
+          <p class="hero-lead">
+            Run, trace, and debug unmodified ARM Cortex-M and STM32 firmware on your workstation or CI runner &mdash; complete with analog RC timing, peripheral bus physics, and sub-millisecond fault injection.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn-primary" href="https://simantic.com/docs#installation" target="_blank" rel="noopener noreferrer">Install Pyrite</a>
+            <a class="link-quiet" href="https://simantic.com/pyrite" target="_blank" rel="noopener noreferrer">Explore Pyrite Demos &rarr;</a>
+          </div>
+
+          <div class="hero-meta">
+            <a class="yc-ref" href="https://www.ycombinator.com/companies/simantic" target="_blank" rel="noopener noreferrer">
+              <span class="yc-box" aria-hidden="true">Y</span>
+              <span>Backed by Y Combinator (F26)</span>
+            </a>
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <span>$0.10 per CI run</span>
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <span>Zero lab boards</span>
+          </div>
+        </div>
+
+        <!-- Live Interactive 60fps Oscilloscope Instrument -->
+        <div class="scope-frame" aria-label="Interactive multi-channel firmware hardware-in-the-loop oscilloscope">
+          <div class="scope-header">
+            <div class="scope-id">
+              <span class="scope-model">PYRITE-HIL // 01</span>
+              <span class="scope-target" id="scope-target">STM32F072RB &middot; 48 MHz</span>
+            </div>
+            <div class="scope-controls">
+              <button type="button" class="scope-ctrl-btn" id="btn-scope-toggle" aria-pressed="false">Freeze</button>
+              <button type="button" class="scope-ctrl-btn" id="btn-scope-step">Step +10&micro;s</button>
+            </div>
+          </div>
+
+          <div class="scope-modes" role="tablist" aria-label="Hardware fault injection scenarios">
+            <button type="button" class="mode-btn active" role="tab" aria-selected="true" data-mode="nominal">Nominal Run</button>
+            <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="can">CAN Bus Glitch</button>
+            <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="pwm">PWM Overcurrent</button>
+            <button type="button" class="mode-btn" role="tab" aria-selected="false" data-mode="uart">UART Framing Error</button>
+          </div>
+
+          <div class="scope-screen-wrap">
+            <canvas id="scope-canvas" aria-label="Real-time 3-channel hardware waveform plot"></canvas>
+            <div class="scope-legend" id="scope-legend">
+              <span><i class="sw sw-ink"></i><b id="leg-ch1">CH1 NRST (0-3.3V)</b></span>
+              <span><i class="sw sw-nom"></i><b id="leg-ch2">CH2 I2C SCL/SDA</b></span>
+              <span><i class="sw sw-sig"></i><b id="leg-ch3">CH3 PA5 GPIO</b></span>
+            </div>
+          </div>
+
+          <div class="scope-telemetry">
+            <div class="tel-cell">
+              <span class="tel-k">REGISTER</span>
+              <span class="tel-v" id="tel-reg">GPIOA_BSRR 0x00200000</span>
+            </div>
+            <div class="tel-cell">
+              <span class="tel-k">EDGE / TRIP</span>
+              <span class="tel-v" id="tel-edge">847 &micro;s rise &middot; 597 ns I2C</span>
+            </div>
+            <div class="tel-cell">
+              <span class="tel-k">CI LATENCY</span>
+              <span class="tel-v" id="tel-lat">14.2 ms / 3s sim</span>
+            </div>
+            <div class="tel-cell">
+              <span class="tel-k">VERDICT</span>
+              <span class="tel-v tel-ok" id="tel-state">NOMINAL &middot; 0 FAULTS</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 01 — Engineering Capability Index -->
+    <section class="section" id="capabilities">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built for engineers who validate on real silicon.</h2>
+          <span class="section-index">01 / ARCHITECTURE</span>
+        </div>
+
+        <div class="spec-table">
+          <article class="spec-row">
+            <span class="spec-num">01</span>
+            <h3 class="spec-title">Silicon-Accurate Simulation</h3>
+            <p class="spec-desc">
+              Execute compiled <code>.elf</code> and <code>.bin</code> firmware directly against cycle-accurate Cortex-M peripherals and analog front-end models &mdash; including RC reset recovery (<code>R5&middot;C14</code>, <code>847 &micro;s</code>) and <code>150 pF</code> I&sup2;C bus capacitance (<code>597 ns</code> rise) benchmarked against physical oscilloscope captures.
+            </p>
+            <span class="spec-metric">BENCH-MATCHED</span>
+          </article>
+
+          <article class="spec-row">
+            <span class="spec-num">02</span>
+            <h3 class="spec-title">Deterministic CI Regression Suites</h3>
+            <p class="spec-desc">
+              Reproduce Zephyr RTOS deadlocks, interrupt priority inversions, and register bit-shift bugs identically on any developer laptop or CI runner. Every Pyrite run executes deterministically at software speed without queueing for shared physical hardware racks.
+            </p>
+            <span class="spec-metric">$0.10 / RUN</span>
+          </article>
+
+          <article class="spec-row">
+            <span class="spec-num">03</span>
+            <h3 class="spec-title">Sub-Millisecond Fault Injection</h3>
+            <p class="spec-desc">
+              Script repeatable CAN bus arbitration glitches, comparator overcurrent trips (<code>TIM1_BDTR.MOE</code> shutdown in <code>140 ns</code>), and HSI baud drift right inside your test harness so firmware safety interlocks are proven before taping out or spinning Rev B PCBs.
+            </p>
+            <span class="spec-metric">140 ns RESOLUTION</span>
+          </article>
+        </div>
+
+        <div class="section-foot-links">
+          <a class="link-quiet" href="https://simantic.com/validation" target="_blank" rel="noopener noreferrer">Read our hardware validation standard &rarr;</a>
+          <a class="link-quiet" href="https://simantic.com/how-simantic-works" target="_blank" rel="noopener noreferrer">How Simantic works &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 02 — Simantic Bot Interactive PR #3 Verification -->
+    <section class="section" id="simantic-bot">
+      <div class="container">
+        <div class="section-header">
+          <h2>AI firmware review backed by hardware traces, not guesses.</h2>
+          <span class="section-index">02 / SIMANTIC BOT</span>
+        </div>
+
+        <div class="pr-grid">
+          <div class="pr-panel">
+            <div class="pr-bar">
+              <div class="pr-title-meta">
+                <span class="pr-id">PR #3</span>
+                <span class="pr-file">STM32F072RB/blinky/src/main.c</span>
+              </div>
+              <div class="pr-toggle" role="group" aria-label="Toggle firmware patch state">
+                <button type="button" class="seg-btn active" id="btn-pr-bug">Buggy Diff (+15)</button>
+                <button type="button" class="seg-btn" id="btn-pr-fix">Apply Fix (+16)</button>
+              </div>
+            </div>
+
+            <pre class="code-block" id="pr-code"><code><span class="ln">75</span><span class="code-del">- GPIOA_ODR &amp;= ~(1u &lt;&lt; LED_PIN);</span>
+<span class="ln">76</span><span class="code-add">+ GPIOA_BSRR = on ? (1u &lt;&lt; LED_PIN)</span>
+<span class="ln">77</span><span class="code-add" id="pr-patch-line">+                 : (1u &lt;&lt; (LED_PIN + 15));</span></code></pre>
+
+            <div class="bot-note" id="pr-bot-note">
+              <div class="bot-head">
+                <span class="bot-name">simantic-bot</span>
+                <span class="bot-status status-fail" id="pr-status-tag">CHANGES REQUESTED</span>
+              </div>
+              <p id="pr-explanation">
+                Built via <code>cmake</code> for <code>STM32F072RB</code> (0 warnings) and simulated for <code>3.0 s</code>. Using <code>BSRR</code> is right, but the reset half-word starts at bit 16 &mdash; <code>LED_PIN + 15</code> leaves <code>PA5</code> stuck HIGH even though UART logs <code>LED off</code> at 1.0 s and 2.0 s.
+              </p>
+            </div>
+          </div>
+
+          <div class="pr-panel">
+            <div class="pr-bar">
+              <div class="pr-title-meta">
+                <span class="pr-id">CAPTURED TRACE</span>
+                <span class="pr-file">UART + PA5 &middot; 3.0 s WINDOW</span>
+              </div>
+              <span class="trace-verdict status-fail" id="pr-trace-verdict">PA5 MISMATCH</span>
+            </div>
+
+            <div class="pr-trace-body">
+              <div class="trace-label-row">
+                <span>UART LOG</span>
+                <span>0.0 s</span>
+                <span>1.0 s</span>
+                <span>2.0 s</span>
+                <span>3.0 s</span>
+              </div>
+              <div class="uart-strip">
+                <span>LED on</span>
+                <span>LED off</span>
+                <span>LED on</span>
+                <span>LED off</span>
+                <span>LED on</span>
+                <span>LED off</span>
+              </div>
+
+              <div class="trace-label-row" style="margin-top: 22px;">
+                <span>PA5 PHYSICAL PAD (3.3 V)</span>
+                <span id="pa5-readout">STUCK 3.30 V</span>
+              </div>
+
+              <svg class="pr-svg" id="pr-svg" viewBox="0 0 540 120" role="img" aria-label="PA5 pad hardware output versus expected waveform">
+                <!-- Calibration Grid -->
+                <g stroke="#DFDFD9" stroke-width="1">
+                  <line x1="0" y1="24" x2="540" y2="24" />
+                  <line x1="0" y1="60" x2="540" y2="60" stroke-dasharray="3 3" />
+                  <line x1="0" y1="96" x2="540" y2="96" />
+                  <line x1="90" y1="10" x2="90" y2="110" />
+                  <line x1="180" y1="10" x2="180" y2="110" />
+                  <line x1="270" y1="10" x2="270" y2="110" />
+                  <line x1="360" y1="10" x2="360" y2="110" />
+                  <line x1="450" y1="10" x2="450" y2="110" />
+                </g>
+                <!-- Expected trace (dashed reference) -->
+                <path
+                  d="M 0 24 H 90 V 96 H 180 V 24 H 270 V 96 H 360 V 24 H 450 V 96 H 540"
+                  fill="none"
+                  stroke="#8C8F94"
+                  stroke-width="1.5"
+                  stroke-dasharray="4 4"
+                />
+                <!-- Actual simulated PA5 pad waveform (updated live by app.js) -->
+                <path
+                  id="pa5-actual-path"
+                  d="M 0 24 H 540"
+                  fill="none"
+                  stroke="#D94826"
+                  stroke-width="2.4"
+                />
+              </svg>
+
+              <div class="pr-checks">
+                <div class="pr-check-row">
+                  <span>PA5 pad tracks UART LED on/off transitions</span>
+                  <span class="check-state status-fail" id="chk-pa5">FAIL &middot; 3.0 s</span>
+                </div>
+                <div class="pr-check-row">
+                  <span>Boot banner &amp; blink cadence hold 500 ms interval</span>
+                  <span class="check-state status-pass">PASS &middot; 2.1 s</span>
+                </div>
+              </div>
+
+              <div class="pr-cta-row">
+                <a class="btn-outline" href="https://app.simantic.com/simantic-bot" target="_blank" rel="noopener noreferrer">Try Simantic Bot</a>
+                <a class="link-quiet" href="https://simantic.com/docs/pr-review#privacy" target="_blank" rel="noopener noreferrer">See what the reviewer accesses &rarr;</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 03 — Transparent Usage Pricing -->
+    <section class="section" id="pricing">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Predictable per-run pricing. Zero hardware lab overhead.</h2>
+            <p class="section-sub">Every plan runs Pyrite locally or in CI at <code>$0.10</code> per simulation run against included usage, with hard budget caps.</p>
+          </div>
+          <div class="billing-toggle" role="group" aria-label="Developer billing period">
+            <button type="button" class="seg-btn active" id="bill-monthly">Monthly</button>
+            <button type="button" class="seg-btn" id="bill-annual">Annual (-17%)</button>
+          </div>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="price-col">
+            <div>
+              <div class="price-idx">01 / COMMUNITY</div>
+              <h3>Individual</h3>
+              <div class="price-line">
+                <span class="price-amt">$0</span>
+                <span class="price-unit">/ free forever</span>
+              </div>
+              <ul class="price-list">
+                <li>$20 included usage per week (200 Pyrite runs/wk)</li>
+                <li>Workstation CLI &amp; Simantic Bot PR reviews</li>
+                <li>Optional card + hard spend limit for burst usage</li>
+              </ul>
+            </div>
+            <a class="btn-outline btn-full" href="https://app.simantic.com/" target="_blank" rel="noopener noreferrer">Get Started Free</a>
+          </article>
+
+          <article class="price-col price-featured">
+            <div>
+              <div class="price-idx">02 / DEVELOPER</div>
+              <h3>Professional</h3>
+              <div class="price-line">
+                <span class="price-amt" id="dev-price">$100</span>
+                <span class="price-unit" id="dev-unit">/ month, billed monthly</span>
+              </div>
+              <ul class="price-list">
+                <li>$200 included usage per month (2,000 runs/mo)</li>
+                <li>Access to all silicon-validated simulation models</li>
+                <li>Configurable monthly budget cap across CI pipelines</li>
+              </ul>
+            </div>
+            <a class="btn-primary btn-full" href="https://simantic.com/pricing" target="_blank" rel="noopener noreferrer" id="dev-cta">Subscribe Monthly</a>
+          </article>
+
+          <article class="price-col">
+            <div>
+              <div class="price-idx">03 / ENTERPRISE</div>
+              <h3>Hardware Teams</h3>
+              <div class="price-line">
+                <span class="price-amt">Custom</span>
+                <span class="price-unit">/ annual contract</span>
+              </div>
+              <ul class="price-list">
+                <li>Unlimited Pyrite runs with an Enterprise license key</li>
+                <li>Request custom simulation models for your target silicon</li>
+                <li>Private deployment, custom subdomain, SSO &amp; SLA</li>
+              </ul>
+            </div>
+            <a class="btn-outline btn-full" href="https://simantic.com/contact" target="_blank" rel="noopener noreferrer">Contact Engineering</a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <div class="footer-left">&copy; 2026 Simantic, Inc.</div>
+        <nav class="footer-nav" aria-label="Footer navigation">
+          <a href="https://simantic.com/pyrite" target="_blank" rel="noopener noreferrer">Pyrite Demos</a>
+          <a href="https://simantic.com/docs" target="_blank" rel="noopener noreferrer">Docs</a>
+          <a href="https://simantic.com/pricing" target="_blank" rel="noopener noreferrer">Pricing</a>
+          <a href="https://simantic.com/validation" target="_blank" rel="noopener noreferrer">Validation</a>
+          <a href="https://github.com/simantic-dev" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+      <div class="studio-colophon">
+        Interactive spec prototype prepared for Ahnaf &amp; Simantic (YC F26) by
+        <a href="https://spleyapp.github.io/" target="_blank" rel="noopener noreferrer">Spley</a>
+        &mdash; clean static/Astro source ready for immediate handoff (<a href="https://spleyapp.github.io/" target="_blank" rel="noopener noreferrer">spleyapp.github.io</a>).
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

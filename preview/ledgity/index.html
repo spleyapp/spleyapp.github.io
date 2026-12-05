@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ledgity Yield — Institutional Real-World Yield for Stablecoins</title>
+  <meta name="description" content="Overcollateralized real-world yield for USDC and EURC across Base, Linea, and Arbitrum. Live DeFiLlama TVL verification and instant on-chain liquidity." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23F6F4EF'/%3E%3Crect x='2' y='2' width='60' height='60' fill='none' stroke='%231E4D3B' stroke-width='2'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia,serif' font-size='38' fill='%231E4D3B'%3EL%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Ledgity Yield Home">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span class="brand-name">Ledgity</span>
+        <span class="brand-tag">YIELD</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#deployments">Deployments</a>
+        <a href="#architecture">Security</a>
+        <a href="https://docs.ledgity.finance" target="_blank" rel="noopener noreferrer">Docs</a>
+        <a href="https://github.com/LedgityLabs/ledgity-v2-contracts" target="_blank" rel="noopener noreferrer">Contracts</a>
+        <a href="https://ledgity.finance/app/earn" target="_blank" rel="noopener noreferrer" class="btn-header">Launch App &rarr;</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO + LIVE RWA COMPOUNDING INSTRUMENT -->
+    <section class="hero" aria-label="Overview and Yield Simulator">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="live-dot" aria-hidden="true"></span>
+            REAL-WORLD YIELD &middot; BASE &middot; LINEA &middot; ARBITRUM
+          </div>
+          <h1>Institutional yield for <em>stablecoins</em>, settled on-chain.</h1>
+          <p class="hero-lead">
+            Ledgity Yield connects USDC and EURC depositors to regulated, overcollateralized fixed-income strategies — pairing Swiss private-wealth discipline with instant on-chain liquidity.
+          </p>
+
+          <!-- Live DeFiLlama Ledger Strip -->
+          <div class="ledger-strip" aria-label="Live Protocol Metrics">
+            <div class="ledger-cell">
+              <div class="ledger-label">LIVE TVL <span id="tvl-source" class="tvl-source">DEFILLAMA</span></div>
+              <div class="ledger-value" id="live-tvl">$1,877,813</div>
+              <div class="ledger-sub" id="tvl-status">Verifying on-chain reserves...</div>
+            </div>
+            <div class="ledger-cell">
+              <div class="ledger-label">DEPOSITORS</div>
+              <div class="ledger-value">9,021+</div>
+              <div class="ledger-sub">Base, Linea &amp; Arbitrum</div>
+            </div>
+            <div class="ledger-cell">
+              <div class="ledger-label">TARGET RWA APY</div>
+              <div class="ledger-value accent-num">9.40%</div>
+              <div class="ledger-sub">LUSDC Vault Strategy</div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="https://ledgity.finance/app/earn" target="_blank" rel="noopener noreferrer" class="btn-emerald">Deposit USDC &rarr;</a>
+            <a href="https://docs.ledgity.finance" target="_blank" rel="noopener noreferrer" class="link-quiet">Read Documentation &rarr;</a>
+          </div>
+        </div>
+
+        <!-- Interactive RWA Yield Compounding Calculator -->
+        <aside class="calc-panel" aria-label="RWA Yield Compounding Simulator">
+          <div class="calc-head">
+            <div class="calc-title">RWA YIELD SIMULATOR</div>
+            <div class="chain-tabs" role="tablist" aria-label="Select Network">
+              <button type="button" class="chain-tab active" data-chain="base" role="tab" aria-selected="true">Base</button>
+              <button type="button" class="chain-tab" data-chain="linea" role="tab" aria-selected="false">Linea</button>
+              <button type="button" class="chain-tab" data-chain="arbitrum" role="tab" aria-selected="false">Arbitrum</button>
+            </div>
+          </div>
+
+          <div class="calc-controls">
+            <div class="control-block">
+              <div class="control-row">
+                <label for="deposit-slider" class="control-label">DEPOSIT PRINCIPAL (USDC)</label>
+                <output id="deposit-display" class="control-val" for="deposit-slider">$100,000</output>
+              </div>
+              <input id="deposit-slider" type="range" min="10000" max="1000000" step="5000" value="100000" />
+              <div class="preset-row">
+                <button type="button" class="preset-btn" data-amount="25000">$25k</button>
+                <button type="button" class="preset-btn active" data-amount="100000">$100k</button>
+                <button type="button" class="preset-btn" data-amount="250000">$250k</button>
+                <button type="button" class="preset-btn" data-amount="1000000">$1M</button>
+              </div>
+            </div>
+
+            <div class="control-block">
+              <div class="control-row">
+                <label for="months-slider" class="control-label">HORIZON (MONTHS)</label>
+                <output id="months-display" class="control-val" for="months-slider">12 months</output>
+              </div>
+              <input id="months-slider" type="range" min="3" max="36" step="1" value="12" />
+            </div>
+          </div>
+
+          <!-- Editorial SVG Compounding Chart -->
+          <div class="chart-wrap">
+            <div class="chart-legend">
+              <span><i class="leg-line leg-emerald"></i>Ledgity LUSDC (9.40%)</span>
+              <span><i class="leg-line leg-tbill"></i>T-Bill (4.25%)</span>
+              <span><i class="leg-line leg-idle"></i>Idle USDC (0%)</span>
+            </div>
+            <svg id="yield-chart" viewBox="0 0 460 156" width="460" height="156" role="img" aria-label="Compounding comparison between Ledgity LUSDC, T-Bills, and idle USDC"></svg>
+          </div>
+
+          <div class="calc-outputs">
+            <div class="out-cell">
+              <div class="out-label">PROJECTED VALUE</div>
+              <div class="out-val" id="out-total">$109,816</div>
+            </div>
+            <div class="out-cell">
+              <div class="out-label">NET RWA YIELD</div>
+              <div class="out-val accent-num" id="out-yield">+$9,816</div>
+            </div>
+            <div class="out-cell">
+              <div class="out-label">VS T-BILL BASELINE</div>
+              <div class="out-val" id="out-spread">+$5,482</div>
+            </div>
+          </div>
+
+          <div class="calc-foot">
+            <span id="chain-meta">Primary settlement: Base LUSDC Vault (ERC-4626 liquidity buffer).</span>
+            <span>Illustrative monthly compounding; not financial advice.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 01 — MULTI-CHAIN DEPLOYMENTS -->
+    <section id="deployments" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Multi-Chain Liquidity</h2>
+          <span class="section-index">01 / LIVE ON-CHAIN ALLOCATION</span>
+        </div>
+
+        <div class="chain-grid">
+          <article class="chain-card">
+            <div class="chain-card-top">
+              <span class="chain-code">CHAIN 01</span>
+              <span class="chain-status">ACTIVE</span>
+            </div>
+            <h3>Base</h3>
+            <div class="chain-tvl" id="tvl-base">$1,863,508</div>
+            <p class="chain-desc">Primary LUSDC institutional vault with deep stablecoin settlement and low-latency redemptions.</p>
+            <a href="https://ledgity.finance/app/earn" target="_blank" rel="noopener noreferrer" class="chain-link">Open Base Vault &rarr;</a>
+          </article>
+
+          <article class="chain-card">
+            <div class="chain-card-top">
+              <span class="chain-code">CHAIN 02</span>
+              <span class="chain-status">ACTIVE</span>
+            </div>
+            <h3>Linea</h3>
+            <div class="chain-tvl" id="tvl-linea">$7,788</div>
+            <p class="chain-desc">zkEVM deployment extending institutional RWA yield natively to Linea treasury and stablecoin holders.</p>
+            <a href="https://ledgity.finance/app/earn" target="_blank" rel="noopener noreferrer" class="chain-link">Open Linea Vault &rarr;</a>
+          </article>
+
+          <article class="chain-card">
+            <div class="chain-card-top">
+              <span class="chain-code">CHAIN 03</span>
+              <span class="chain-status">ACTIVE</span>
+            </div>
+            <h3>Arbitrum</h3>
+            <div class="chain-tvl" id="tvl-arbitrum">$4,560</div>
+            <p class="chain-desc">Composable Arbitrum LUSDC integration built for DeFi treasuries, DAO reserves, and multi-chain routing.</p>
+            <a href="https://ledgity.finance/app/earn" target="_blank" rel="noopener noreferrer" class="chain-link">Open Arbitrum Vault &rarr;</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 — SECURITY & TRANSPARENCY INDEX -->
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Security &amp; Transparency</h2>
+          <span class="section-index">02 / INSTITUTIONAL ARCHITECTURE</span>
+        </div>
+
+        <div class="index-table" role="list">
+          <div class="index-row" role="listitem">
+            <span class="index-num">01</span>
+            <span class="index-title">Regulated RWA Backing</span>
+            <span class="index-desc">Yield derives from institutional fixed-income instruments rather than inflationary token emissions or circular leverage.</span>
+            <span class="index-meta">Fixed Income</span>
+          </div>
+
+          <div class="index-row" role="listitem">
+            <span class="index-num">02</span>
+            <span class="index-title">Overcollateralized Reserves</span>
+            <span class="index-desc">Multi-layered collateral buffers and real-time TVL indexing via DeFiLlama provide continuous solvency visibility.</span>
+            <span class="index-meta">Live Proof</span>
+          </div>
+
+          <div class="index-row" role="listitem">
+            <span class="index-num">03</span>
+            <span class="index-title">Instant On-Chain Liquidity</span>
+            <span class="index-desc">Dedicated on-chain liquidity buffers let LUSDC holders enter and exit positions directly without institutional lockup queues.</span>
+            <span class="index-meta">24/7 Access</span>
+          </div>
+
+          <div class="index-row" role="listitem">
+            <span class="index-num">04</span>
+            <span class="index-title">Open-Source v2 Contracts</span>
+            <span class="index-desc">Non-custodial vault contracts published openly under LedgityLabs for independent review by treasury engineers and auditors.</span>
+            <span class="index-meta"><a href="https://github.com/LedgityLabs/ledgity-v2-contracts" target="_blank" rel="noopener noreferrer" class="inline-link">GitHub &rarr;</a></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">Ledgity Yield &middot; Base &middot; Linea &middot; Arbitrum</div>
+        <nav class="footer-nav" aria-label="Footer">
+          <a href="https://ledgity.finance/app/earn" target="_blank" rel="noopener noreferrer">App</a>
+          <a href="https://docs.ledgity.finance" target="_blank" rel="noopener noreferrer">Docs</a>
+          <a href="https://github.com/LedgityLabs/ledgity-v2-contracts" target="_blank" rel="noopener noreferrer">Contracts</a>
+          <a href="https://t.me/ledgityapp" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </nav>
+      </div>
+      <div class="colophon">
+        Spec redesign concept prepared for Victor &amp; Ledgity Yield by Spley — full responsive source ready for immediate transfer (<a href="https://spleyapp.github.io/" target="_blank" rel="noopener noreferrer">spleyapp.github.io</a>).
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

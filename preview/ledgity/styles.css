@@ -1,0 +1,808 @@
+/* Ledgity Yield — Swiss Private Wealth Editorial Concept */
+:root {
+  --bg: #F6F4EF;
+  --surface: #FCFBF8;
+  --surface-hover: #ECE9E0;
+  --border: #DDD8CC;
+  --ink: #111312;
+  --ink-secondary: #4F5450;
+  --ink-muted: #828783;
+  --emerald: #1E4D3B;
+  --emerald-hover: #173B2D;
+  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+@media (max-width: 640px) {
+  .container {
+    padding: 0 20px;
+  }
+}
+
+/* Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.header-inner {
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.brand-mark {
+  width: 10px;
+  height: 10px;
+  background-color: var(--emerald);
+  display: inline-block;
+  align-self: center;
+}
+
+.brand-name {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--ink);
+}
+
+.brand-tag {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.14em;
+  color: var(--ink-muted);
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 14px;
+  color: var(--ink-secondary);
+}
+
+.site-nav a:not(.btn-header) {
+  padding-bottom: 2px;
+  border-bottom: 1px solid transparent;
+  transition: color 0.16s ease, border-color 0.16s ease;
+}
+
+.site-nav a:not(.btn-header):hover {
+  color: var(--ink);
+  border-bottom-color: var(--emerald);
+}
+
+.btn-header {
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 10px 16px;
+  background-color: var(--ink);
+  color: var(--bg);
+  border-radius: 2px;
+  transition: background-color 0.16s ease;
+}
+
+.btn-header:hover {
+  background-color: var(--emerald);
+}
+
+@media (max-width: 780px) {
+  .site-nav a:not(.btn-header) {
+    display: none;
+  }
+}
+
+/* Hero */
+.hero {
+  padding: 40px 0 60px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.02fr 1fr;
+  gap: 52px;
+  align-items: start;
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.1em;
+  color: var(--ink-muted);
+  margin-bottom: 18px;
+}
+
+.live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--emerald);
+  flex-shrink: 0;
+}
+
+.hero-copy h1 {
+  margin: 0 0 18px;
+  font-family: var(--serif);
+  font-size: clamp(42px, 4.7vw, 68px);
+  font-weight: 400;
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.hero-copy h1 em {
+  font-style: italic;
+  color: var(--emerald);
+}
+
+.hero-lead {
+  margin: 0 0 26px;
+  max-width: 500px;
+  font-size: 15.5px;
+  line-height: 1.62;
+  color: var(--ink-secondary);
+}
+
+/* Live DeFiLlama Ledger Strip */
+.ledger-strip {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr 0.95fr;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 28px;
+}
+
+.ledger-cell {
+  padding: 16px 14px 16px 0;
+}
+
+.ledger-cell + .ledger-cell {
+  padding-left: 16px;
+  border-left: 1px solid var(--border);
+}
+
+.ledger-label {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tvl-source {
+  color: var(--emerald);
+}
+
+.ledger-value {
+  font-family: var(--mono);
+  font-size: 22px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.accent-num {
+  color: var(--emerald);
+}
+
+.ledger-sub {
+  font-size: 12px;
+  color: var(--ink-muted);
+  margin-top: 4px;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+}
+
+.btn-emerald {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1;
+  background-color: var(--emerald);
+  color: var(--bg);
+  border: 1px solid var(--emerald);
+  border-radius: 2px;
+  transition: background-color 0.16s ease, border-color 0.16s ease;
+}
+
+.btn-emerald:hover {
+  background-color: var(--emerald-hover);
+  border-color: var(--emerald-hover);
+}
+
+.link-quiet {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  padding-bottom: 3px;
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.16s ease;
+}
+
+.link-quiet:hover {
+  border-bottom-color: var(--emerald);
+}
+
+/* Interactive RWA Yield Calculator Instrument */
+.calc-panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 24px 26px;
+}
+
+.calc-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  border-bottom: 1px solid var(--border);
+}
+
+.calc-title {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.09em;
+  color: var(--ink-muted);
+}
+
+.chain-tabs {
+  display: inline-flex;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+
+.chain-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 5px 11px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.chain-tab + .chain-tab {
+  border-left: 1px solid var(--border);
+}
+
+.chain-tab.active {
+  background-color: var(--ink);
+  color: var(--bg);
+}
+
+.calc-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.control-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.control-label {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.control-val {
+  font-family: var(--mono);
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+input[type="range"] {
+  width: 100%;
+  height: 2px;
+  appearance: none;
+  background: var(--border);
+  outline: none;
+  margin: 8px 0;
+  cursor: pointer;
+}
+
+input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--emerald);
+  border: 2px solid var(--surface);
+  cursor: pointer;
+}
+
+input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--emerald);
+  border: 2px solid var(--surface);
+  cursor: pointer;
+}
+
+.preset-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.preset-btn {
+  appearance: none;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 4px 10px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: border-color 0.15s ease, color 0.15s ease, background-color 0.15s ease;
+}
+
+.preset-btn:hover {
+  border-color: var(--ink);
+  color: var(--ink);
+}
+
+.preset-btn.active {
+  border-color: var(--emerald);
+  background-color: var(--emerald);
+  color: var(--bg);
+}
+
+/* SVG Chart */
+.chart-wrap {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 14px 0 10px;
+  margin-bottom: 16px;
+}
+
+.chart-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-secondary);
+  margin-bottom: 8px;
+}
+
+.chart-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.leg-line {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+}
+
+.leg-emerald {
+  background-color: var(--emerald);
+}
+
+.leg-tbill {
+  border-top: 2px dashed #7D827E;
+  height: 0;
+}
+
+.leg-idle {
+  background-color: #C7C2B6;
+}
+
+#yield-chart {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Calculator Outputs */
+.calc-outputs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.out-cell + .out-cell {
+  padding-left: 12px;
+  border-left: 1px solid var(--border);
+}
+
+.out-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+  margin-bottom: 4px;
+}
+
+.out-val {
+  font-family: var(--mono);
+  font-size: 18px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.calc-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 11.5px;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+@media (max-width: 980px) {
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+
+  .ledger-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .ledger-cell {
+    padding: 14px 0;
+  }
+
+  .ledger-cell + .ledger-cell {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* Sections */
+.section {
+  padding: 80px 0;
+  border-top: 1px solid var(--border);
+}
+
+.section-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 40px;
+}
+
+.section-header h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(32px, 3.6vw, 46px);
+  font-weight: 400;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.section-index {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 640px) {
+  .section {
+    padding: 60px 0;
+  }
+
+  .section-header {
+    flex-direction: column;
+    gap: 8px;
+  }
+}
+
+/* 01 — Multi-Chain Grid */
+.chain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+}
+
+.chain-card {
+  padding: 32px 28px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chain-card + .chain-card {
+  border-left: 1px solid var(--border);
+}
+
+.chain-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: var(--ink-muted);
+  margin-bottom: 14px;
+}
+
+.chain-status {
+  color: var(--emerald);
+}
+
+.chain-card h3 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.chain-tvl {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--emerald);
+  padding: 12px 0;
+  margin-bottom: 14px;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.chain-desc {
+  margin: 0 0 22px;
+  font-size: 14.5px;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+  flex-grow: 1;
+}
+
+.chain-link {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink);
+  align-self: flex-start;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--border);
+  transition: border-color 0.16s ease, color 0.16s ease;
+}
+
+.chain-link:hover {
+  color: var(--emerald);
+  border-bottom-color: var(--emerald);
+}
+
+@media (max-width: 860px) {
+  .chain-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .chain-card + .chain-card {
+    border-left: 0;
+    border-top: 1px solid var(--border);
+  }
+}
+
+/* 02 — Security & Transparency Index Table */
+.index-table {
+  border-top: 1px solid var(--border);
+}
+
+.index-row {
+  display: grid;
+  grid-template-columns: 52px minmax(200px, 1fr) minmax(260px, 1.9fr) 128px;
+  gap: 24px;
+  align-items: baseline;
+  padding: 26px 14px;
+  border-bottom: 1px solid var(--border);
+  transition: background-color 0.16s ease;
+}
+
+.index-row:hover {
+  background-color: var(--surface-hover);
+}
+
+.index-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.index-title {
+  font-family: var(--serif);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.index-desc {
+  font-size: 15px;
+  line-height: 1.58;
+  color: var(--ink-secondary);
+}
+
+.index-meta {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.inline-link {
+  color: var(--ink);
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2px;
+}
+
+.inline-link:hover {
+  color: var(--emerald);
+  border-bottom-color: var(--emerald);
+}
+
+@media (max-width: 860px) {
+  .index-row {
+    grid-template-columns: 38px 1fr;
+    gap: 8px 14px;
+    padding: 22px 6px;
+  }
+
+  .index-desc,
+  .index-meta {
+    grid-column: 2 / 3;
+    text-align: left;
+  }
+}
+
+/* Footer & Studio Colophon */
+.site-footer {
+  border-top: 1px solid var(--border);
+  padding: 32px 0 44px;
+}
+
+.footer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding-bottom: 22px;
+  border-bottom: 1px solid var(--border);
+}
+
+.footer-brand {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+
+.footer-nav {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+
+.footer-nav a:hover {
+  color: var(--emerald);
+}
+
+.colophon {
+  padding-top: 18px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  line-height: 1.5;
+}
+
+.colophon a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--border);
+}
+
+.colophon a:hover {
+  color: var(--emerald);
+  border-bottom-color: var(--emerald);
+}
+
+@media (max-width: 640px) {
+  .footer-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .calc-outputs {
+    grid-template-columns: 1fr;
+  }
+
+  .out-cell + .out-cell {
+    padding-left: 0;
+    border-left: 0;
+    border-top: 1px solid var(--border);
+    padding-top: 10px;
+  }
+}
